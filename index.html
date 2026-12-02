@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&amp;family=Sarabun:wght@400;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="preload" as="image" href="img/hero.webp?v=202612021631">
+<link rel="preload" as="image" href="img/hero.webp?v=202612021656">
 <style>/* หอไตรนามศัพท์ รุ่น 6 — ระบบหน้าตาชุดเดียวทั้งเกม
  * สี: ฟ้า (หลัก) · ชมพู (ปุ่มเล่น) · เหลือง (ดาว รางวัล)  ตัวอักษร: Mitr หัวข้อ · Sarabun เนื้อหา
  * ทุกหน้าของนักเรียนกว้างไม่เกิน 560px อยู่กลางจอ (มือถือเต็มจอ คอมพิวเตอร์ไม่กางเกิน) */
@@ -53,6 +53,7 @@ body.wide #app{max-width:1180px}
 .sync{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--green);padding:3px 8px;border-radius:99px;background:var(--green-l)}
 .sync.err{color:var(--red);background:var(--red-l)}.sync.busy{color:var(--sky-d);background:var(--sky-l)}
 .ibtn{width:42px;height:42px;border-radius:14px;border:0;background:var(--sky-l);color:var(--sky-d);display:inline-flex;align-items:center;justify-content:center;flex:none}
+#btn-bgm{margin-right:6px}#btn-bgm.off{opacity:.55}
 .ibtn:active{transform:scale(.94)}
 #pv-banner{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--gold-l);color:var(--gold-d);font-size:var(--fs-s);text-align:center}
 
@@ -793,6 +794,7 @@ details.last[open] summary{margin-bottom:4px}
     <span id="tb-crest"></span>
     <div class="who"><b id="tb-name"></b><span id="tb-sub"></span></div>
     <span class="sync" id="sync"></span>
+    <button class="ibtn" id="btn-bgm" aria-label="เปิด/ปิดดนตรีคลอ"></button>
     <button class="ibtn" id="btn-home" aria-label="กลับหน้าแรก"></button>
   </header>
   <div id="pv-banner" class="hidden">โหมดครูทดลองเล่น · เปิดทุกชั้น · ไม่บันทึกลงชีต</div>
@@ -826,7 +828,7 @@ const API_URL = (() => {
   } catch (e) { }
   return API_DEFAULT;
 })();
-const VER = '202612021631';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
+const VER = '202612021656';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
 const CFG = { rpcTimeout: 30000, testTick: 1000 };
 
 /* แจ้งเมื่อสคริปต์พังระหว่างเปิด (นักเรียนแคปหน้าจอส่งครูได้) */
@@ -935,7 +937,7 @@ async function flushSave() {
 window.addEventListener('online', flushSave);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') flushSave(); });
 
-/* ---------- เสียงระฆัง (ไม่มีดนตรี) · สั่น · อ่านออกเสียง ---------- */
+/* ---------- เสียงระฆัง · ดนตรีคลอ · สั่น · อ่านออกเสียง ---------- */
 let AC = null;
 function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; } }
 function tone(f, d, type, vol, when) {
@@ -955,6 +957,80 @@ const SFX = {
   /** คอมโบ: ระฆังไล่เสียงขึ้น ยิ่งคอมโบสูงยิ่งหลายลูก (เสียงระฆังล้วน ไม่มีดนตรี) */
   combo(n) { const f = [1047, 1319, 1568, 2093, 2637]; f.slice(0, Math.min(5, 2 + Math.floor(n / 4))).forEach((x, i) => { tone(x, 0.5, 'sine', 0.11, i * 0.09); tone(x * 2, 0.3, 'sine', 0.03, i * 0.09); }); vib([20, 20, 20]); }
 };
+
+/* ---------- ดนตรีคลอ: สร้างสดด้วย Web Audio (ไม่มีไฟล์เพลง ไม่ต้องดาวน์โหลด) ----------
+   เสียงพิณเบา ๆ บันไดเสียงห้าเสียงแบบไทย + เสียงโดรนต่ำนุ่ม ช้า สงบ ไม่มีจังหวะกลอง
+   เริ่มหลังนักเรียนแตะหน้าจอเมื่อเข้าระบบแล้ว · หรี่ลงเองตอนมีเสียงเฉลย · ปิด/เปิดได้ จำไว้ในเครื่อง */
+const BGM = {
+  on: store('bgm') !== false, live: false, bus: null, t: 0, last: 4,
+  VOL: 0.055,
+  SCALE: [146.83, 164.81, 196.0, 220.0, 246.94, 293.66, 329.63, 392.0, 440.0, 493.88],
+  build() {
+    const ac = audio(); if (!ac) return null;
+    if (this.bus) return this.bus;
+    const m = ac.createGain(), lp = ac.createBiquadFilter(), dl = ac.createDelay(2), fb = ac.createGain(), dlp = ac.createBiquadFilter(), wet = ac.createGain();
+    m.gain.value = 1e-4; lp.type = 'lowpass'; lp.frequency.value = 1700; lp.Q.value = 0.3;
+    dl.delayTime.value = 0.48; fb.gain.value = 0.38; dlp.type = 'lowpass'; dlp.frequency.value = 1100; wet.gain.value = 0.45;
+    // สายเสียงหลัก → กรองเสียงแหลม → ลำโพง ; แยกส่วนหนึ่งเข้าเสียงก้องนุ่ม (ดีเลย์วนพร้อมกรอง)
+    m.connect(lp); lp.connect(ac.destination);
+    lp.connect(dl); dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(wet); wet.connect(ac.destination);
+    // โดรนต่ำ (เร กับ ลา) ค่อย ๆ หายใจเข้าออก
+    [[73.42, 0.16], [110.0, 0.1], [146.83, 0.05]].forEach(([f, v], i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f; o.detune.value = i ? 3 : 0; g.gain.value = v;
+      lfo.frequency.value = 0.05 + i * 0.03; lg.gain.value = v * 0.5; lfo.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(m); o.start(); lfo.start();
+    });
+    return (this.bus = m);
+  },
+  /** โน้ตพิณหนึ่งตัว: เข้าเบา ค่อย ๆ จางยาว */
+  pluck(f, when, vol) {
+    const ac = AC, t = ac.currentTime + when;
+    [[1, 'sine', 1], [2, 'sine', 0.18], [3, 'triangle', 0.05]].forEach(([k, type, v]) => {
+      const o = ac.createOscillator(), g = ac.createGain(), d = 3.2 / k + 0.6;
+      o.type = type; o.frequency.value = f * k;
+      g.gain.setValueAtTime(1e-4, t); g.gain.linearRampToValueAtTime(vol * v, t + 0.06); g.gain.exponentialRampToValueAtTime(1e-4, t + d);
+      o.connect(g); g.connect(this.bus); o.start(t); o.stop(t + d + 0.1);
+    });
+  },
+  /** วลีสั้น ๆ: เดินทำนองทีละขั้น แล้วเว้นช่วงเงียบให้ใจสงบ */
+  phrase() {
+    if (!this.live) return;
+    if (document.visibilityState === 'visible' && AC && AC.state === 'running') {
+      const n = 2 + Math.floor(Math.random() * 3); let w = 0;
+      for (let i = 0; i < n; i++) {
+        this.last = Math.max(0, Math.min(this.SCALE.length - 1, this.last + pick([-2, -1, -1, 1, 1, 2, 0])));
+        this.pluck(this.SCALE[this.last], w, 0.5);
+        if (Math.random() < 0.18) this.pluck(this.SCALE[Math.max(0, this.last - 2)] / 2, w, 0.3);
+        w += pick([0.9, 1.1, 1.3, 1.6]);
+      }
+      if (this.last > 7) this.last -= 2; else if (this.last < 3) this.last += 2;   // อยู่ช่วงกลาง ไม่สูง/ต่ำเกินไป
+      this.t = setTimeout(() => this.phrase(), (w + 2.5 + Math.random() * 3) * 1000);
+    } else this.t = setTimeout(() => this.phrase(), 2000);
+  },
+  start() {
+    if (!this.on || this.live || !APP.me) return;
+    const m = this.build(); if (!m) return;
+    this.live = true; const t = AC.currentTime;
+    m.gain.cancelScheduledValues(t); m.gain.setValueAtTime(Math.max(m.gain.value, 1e-4), t); m.gain.linearRampToValueAtTime(this.VOL, t + 4);
+    clearTimeout(this.t); this.t = setTimeout(() => this.phrase(), 1200);
+  },
+  stop() {
+    this.live = false; clearTimeout(this.t);
+    if (this.bus) { const t = AC.currentTime; this.bus.gain.cancelScheduledValues(t); this.bus.gain.setValueAtTime(this.bus.gain.value, t); this.bus.gain.linearRampToValueAtTime(1e-4, t + 0.8); }
+  },
+  /** หรี่ดนตรีลงชั่วครู่ให้ได้ยินเสียงเฉลยชัด */
+  duck() {
+    if (!this.live || !this.bus) return;
+    const g = this.bus.gain, t = AC.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this.VOL * 0.25, t + 0.08); g.setValueAtTime(this.VOL * 0.25, t + 0.9); g.linearRampToValueAtTime(this.VOL, t + 2.4);
+  },
+  toggle() { this.on = !this.on; store('bgm', this.on); this.on ? this.start() : this.stop(); this.paint(); },
+  paint() { const b = $('#btn-bgm'); if (b) { b.innerHTML = ui(this.on ? 'music' : 'musicoff', 20); b.classList.toggle('off', !this.on); b.title = this.on ? 'ปิดดนตรีคลอ' : 'เปิดดนตรีคลอ'; } }
+};
+['ok', 'bad', 'pass', 'boss', 'combo'].forEach(k => { const f = SFX[k]; SFX[k] = function () { BGM.duck(); return f.apply(SFX, arguments); }; });
+document.addEventListener('pointerdown', () => BGM.start(), true);
+document.addEventListener('visibilitychange', () => { if (!BGM.bus || !BGM.live) return; const g = BGM.bus.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(document.visibilityState === 'visible' ? BGM.VOL : 1e-4, t + 0.6); });
 const isPali = w => /[ฺํ]/.test(w) || (APP.paliSet && APP.paliSet.has(w));
 /** อ่านคำบาลีเป็นเสียงไทย: สะกดตามหลักอ่านบาลี (พินทุ = ตัวสะกด, นิคหิต = ง) */
 function paliToThai(w) {
@@ -1049,6 +1125,8 @@ const UIP = {
   lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="currentColor" stroke="none"/>',
   volume: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/>',
+  music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  musicoff: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M4 4l16 16"/>',
   replay: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
   trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8.5 20h7M10 17h4"/>',
   warn: '<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.1"/>',
@@ -2575,6 +2653,7 @@ async function boot() {
   $('#tb-crest').innerHTML = crestHTML(34);
   $('#btn-home').innerHTML = ui('home', 22);
   $('#btn-home').onclick = () => { if (APP.me) openHome(); };
+  BGM.paint(); $('#btn-bgm').onclick = () => BGM.toggle();
   $('#play-exit').innerHTML = ui('x', 22);
   $('#boot-pic').innerHTML = chr('nen-read', 120);
   renderLogin();
@@ -2776,7 +2855,7 @@ function warmImages() {
   (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(go, { timeout: 4000 });
 }
 function logout() {
-  APP.sid = null; APP.me = null; APP.pack = null;
+  APP.sid = null; APP.me = null; APP.pack = null; BGM.stop();
   $('#topbar').classList.add('hidden'); $('#pv-banner').classList.add('hidden');
   renderLogin(); show('scr-login');
 }
