@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&amp;family=Sarabun:wght@400;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="preload" as="image" href="img/hero.webp?v=202612021656">
+<link rel="preload" as="image" href="img/hero.webp?v=202612021711">
 <style>/* หอไตรนามศัพท์ รุ่น 6 — ระบบหน้าตาชุดเดียวทั้งเกม
  * สี: ฟ้า (หลัก) · ชมพู (ปุ่มเล่น) · เหลือง (ดาว รางวัล)  ตัวอักษร: Mitr หัวข้อ · Sarabun เนื้อหา
  * ทุกหน้าของนักเรียนกว้างไม่เกิน 560px อยู่กลางจอ (มือถือเต็มจอ คอมพิวเตอร์ไม่กางเกิน) */
@@ -711,7 +711,82 @@ details.last[open] summary{margin-bottom:4px}
 .tt td.c,.tt th.c{text-align:center}.tt .y{background:var(--green-l)}.tt .n{color:#B8C2CC}
 #scr-teacher .warn,#scr-teacher .okbox,#scr-teacher .info{border-radius:12px;padding:8px 12px;margin:8px 0;font-size:var(--fs-s)}
 #scr-teacher .warn{background:var(--red-l);color:#9B2C2C}#scr-teacher .okbox{background:var(--green-l);color:#1F6B44}#scr-teacher .info{background:var(--sky-l);color:var(--sky-d)}
-#scr-teacher .card h2,#scr-teacher .card h3{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#scr-teacher .card h2,#scr-teacher .card h3{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+#scr-teacher .card h2 small,#scr-teacher .card h3 small{font:400 13px var(--fb)}
+/* แผงครูรุ่นใหม่: หัว · แถบเครื่องมือ · การ์ดตัวเลข · กราฟแท่ง · ตารางสี */
+.t-ttl{flex:1;min-width:0}.t-ttl h1{font-size:clamp(19px,4.5vw,24px)}.t-ttl small{display:block;color:var(--ink3);font-size:13px}
+#t-reload{display:inline-flex;align-items:center;gap:4px}#t-reload.busy svg{animation:tspin 1s linear infinite}
+@keyframes tspin{to{transform:rotate(360deg)}}
+.t-tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:4px}
+.t-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.t-sel,.t-search{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;color:var(--ink2);min-height:38px}
+.t-sel select,.t-search input{border:0;background:transparent;font:inherit;font-size:15px;padding:6px 0;outline:0;min-width:0;color:var(--ink)}
+.t-search{flex:1 1 200px}.t-search input{width:100%}
+.t-sel:focus-within,.t-search:focus-within{border-color:var(--sky)}
+.t-hero-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}.t-hero-h .t-tools{margin:0}
+.t-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.t-kpis.sm{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.tkc{border-radius:16px;padding:12px 14px;background:var(--sky-l);display:flex;flex-direction:column;gap:2px;min-width:0}
+.tkc span{font-size:13px;color:var(--ink2)}.tkc small{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkc b{font:500 28px/1.15 var(--fh);color:var(--sky-d)}
+.tk-gold{background:var(--gold-l)}.tk-gold b{color:var(--gold-d)}.tk-green{background:var(--green-l)}.tk-green b{color:var(--green)}
+.tk-pink{background:var(--pink-l)}.tk-pink b{color:var(--pink-d)}.tk-red{background:var(--red-l)}.tk-red b{color:var(--red)}
+.t-2col{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.t-alert{border-left:6px solid var(--red)}.t-alert.ok{border-left-color:var(--green)}
+.t-alert-h{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start}.t-alert-h p{margin:0}
+.t-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:260px;overflow:auto}
+.t-chip{border:0;border-radius:12px;padding:6px 10px;text-align:left;font:500 14px var(--fb);display:flex;flex-direction:column;cursor:pointer;line-height:1.3}
+.t-chip small{font-size:12px;opacity:.8}.t-chip:hover{filter:brightness(.96)}
+.lv0{background:#FDE6E6;color:#B53434}.lv1{background:#FFF1DE;color:#A86414}.lv2{background:#E4F0FC;color:#1D5FA6}.lv3{background:#E3F5EA;color:#1F7A4B}
+.t-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin:0 0 8px}.t-legend span{display:inline-flex;align-items:center;gap:5px}
+.lvc{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;border-radius:8px;font:600 13px var(--fh);font-style:normal;padding:0 4px}
+.t-stack{display:flex;flex-direction:column;gap:8px}
+.ts-row{display:grid;grid-template-columns:88px 1fr 46px;gap:8px;align-items:center}
+.ts-l{font:500 14px var(--fh);color:var(--ink);line-height:1.15}.ts-l small{display:block;font:400 11.5px var(--fb);color:var(--ink3)}
+.ts-bar{display:flex;height:24px;border-radius:8px;overflow:hidden;background:#F1F4F8}
+.ts-bar i{display:flex;align-items:center;justify-content:center;font:600 12px var(--fh);font-style:normal;transition:width .4s}
+.ts-bar .lv0{background:#F4B4B4}.ts-bar .lv1{background:#F8CF95}.ts-bar .lv2{background:#9CC6F0}.ts-bar .lv3{background:#7FCB9E}
+.ts-p{font:500 14px var(--fh);color:var(--green);text-align:right}
+.t-cols{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:6px}
+.tc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:none;padding:0;cursor:pointer;min-width:0}
+.tc i{display:block;width:100%;max-width:30px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#5FA4E6,var(--sky))}
+.tc.today i{background:linear-gradient(180deg,#F5C668,var(--gold))}.tc:hover i{filter:brightness(1.1)}
+.tc b{font:500 12px var(--fh);color:var(--sky-d);min-height:16px}.tc span{font-size:11.5px;color:var(--ink3);margin-top:3px}
+.t-more summary{cursor:pointer;font:500 16px var(--fh);display:flex;align-items:center;gap:6px;list-style:none}
+.t-more summary::-webkit-details-marker{display:none}.t-more summary::after{content:'▾';margin-left:auto;color:var(--ink3)}
+.t-more[open] summary{margin-bottom:10px}.t-more[open] summary::after{content:'▴'}
+.t-st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12.5px;background:#F1F4F8;color:var(--ink2)}
+.t-st.st-open{background:var(--green-l);color:var(--green)}.t-st.st-late{background:var(--gold-l);color:var(--gold-d)}.t-st.st-closed{background:#EEF0F3;color:var(--ink3)}
+.t-tag{display:inline-block;padding:2px 8px;margin:1px 3px 1px 0;border-radius:99px;background:var(--sky-l);color:var(--sky-d);font-size:12.5px;white-space:nowrap}.t-tag.red{background:var(--red-l);color:var(--red)}
+.t-red{color:var(--red)}.t-grn{color:var(--green)}.t-tot{color:var(--sky-d)}
+.t-form{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.t-pbar{position:relative;height:22px;min-width:110px;border-radius:7px;background:#F1F4F8;overflow:hidden}
+.t-pbar i{position:absolute;inset:0 auto 0 0;background:#9CC6F0}.t-pbar.mid i{background:#F8CF95}.t-pbar.hi i{background:#F4B4B4}
+.t-pbar b{position:relative;display:block;text-align:center;font:500 12.5px/22px var(--fh)}
+.t-wait{padding:18px 0}.t-wait .spin{display:inline-block;width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0}
+/* ตาราง: หัวตรึง คอลัมน์ชื่อตรึง เรียงได้ */
+.tt thead th,.tt tr:first-child th{box-shadow:inset 0 -1px var(--line)}
+.tt th.sortable{cursor:pointer;user-select:none}.tt th.sortable i{font-style:normal;font-size:10.5px;margin-left:4px;color:var(--ink3)}.tt th.sortable.on i{color:var(--sky)}
+.tt .stk{position:sticky;left:0;background:#fff;z-index:2;box-shadow:inset -1px 0 var(--line)}.tt th.stk{z-index:3;background:var(--sky-l)}
+.tt td.stk small{display:block;font-size:11.5px;color:var(--ink3)}
+.tt tbody tr:nth-child(even) td{background:#FAFCFE}.tt tbody tr:hover td{background:#F1F7FE}
+.tt tfoot td{position:sticky;bottom:0;background:var(--gold-l);font-family:var(--fh);border-top:1.5px solid var(--line)}
+.tt td.wrap{white-space:normal;min-width:220px}.tt .dim{color:#C3CCD6}.tt th.dim{color:var(--ink3)}
+.tt td.bad{background:var(--red-l)!important;color:var(--red)}
+.tt-pg td{padding:4px 6px}
+.lnk{border:0;background:none;padding:0;font:inherit;color:var(--sky-d);cursor:pointer;text-align:left}.lnk:hover{text-decoration:underline}
+.ibtn.sm{width:32px;height:32px;border-radius:10px}.ibtn.danger{background:var(--red-l);color:var(--red)}
+.t-acts{display:flex;gap:6px}
+/* ข้อมูลรายคน */
+#modal .box.m-stu{max-width:640px;text-align:left}
+.sd-head b{display:block;font:500 20px var(--fh)}.sd-head span{color:var(--ink2);font-size:14px}
+.sd-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:12px 0}
+.sd-u{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;line-height:1.3}.sd-u b{font:500 14px var(--fh)}.sd-u span{font-size:12.5px}.sd-u small{font-size:12px;opacity:.85}
+.sd-sum{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;border-radius:12px;background:var(--gold-l);font-size:14px}.sd-sum b{font:500 17px var(--fh);color:var(--gold-d)}
+#sd-more h4{display:flex;align-items:center;gap:6px;margin:14px 0 6px;font:500 15px var(--fh)}
+.sd-t{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.sd-t summary{cursor:pointer}.sd-t summary small{float:right;color:var(--ink3)}.sd-t ol{margin:8px 0 0 18px;padding:0}.sd-t li{margin:3px 0}
+.sd-list{margin:0;padding-left:18px;font-size:14px}.sd-list li{margin:3px 0}
 .sign-prev{display:block;max-width:100%;max-height:120px;margin:8px 0;background:repeating-conic-gradient(#f3f3f3 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px}
 .sw-grid{display:grid;gap:6px;max-height:440px;overflow:auto}
 .sw-row{display:grid;grid-template-columns:minmax(72px,1fr) repeat(3,minmax(66px,1fr));gap:6px;align-items:center}
@@ -828,7 +903,7 @@ const API_URL = (() => {
   } catch (e) { }
   return API_DEFAULT;
 })();
-const VER = '202612021656';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
+const VER = '202612021711';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
 const CFG = { rpcTimeout: 30000, testTick: 1000 };
 
 /* แจ้งเมื่อสคริปต์พังระหว่างเปิด (นักเรียนแคปหน้าจอส่งครูได้) */
@@ -1125,6 +1200,10 @@ const UIP = {
   lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="currentColor" stroke="none"/>',
   volume: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+  trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>',
+  edit: '<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',
+  refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>',
   music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
   musicoff: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M4 4l16 16"/>',
   replay: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
@@ -4034,9 +4113,11 @@ const Cert = (() => {
 })();
 
 /* ---- teacher.js ---- */
-/* ===== แผงครู: ภาพรวม ความก้าวหน้า คะแนน กิจกรรม วิเคราะห์ข้อสอบ สิทธิ์พิเศษ ทะเบียน ตั้งค่า ===== */
+/* ===== แผงครู: แดชบอร์ด ความก้าวหน้า คะแนน กิจกรรม วิเคราะห์ข้อสอบ สิทธิ์พิเศษ ทะเบียน ตั้งค่า =====
+   โหลดเร็ว: เปิดแล้วแสดงข้อมูลชุดล่าสุดที่เก็บในเครื่องทันที แล้วอัปเดตเบื้องหลัง
+   กิจกรรมรายวัน / วิเคราะห์ข้อสอบ / ข้อมูลรายคน โหลดแยกเมื่อใช้ */
 const Teacher = (() => {
-  const S = { code: "", d: null, tab: "ov", cls: "", day: "" };
+  const S = { code: "", d: null, tab: "ov", cls: "", day: "", q: "", sort: {}, logs: null, items: null, iu: "", busy: false, pre: "", wait: {} };
   const TABS = [
     ["ov", "ภาพรวม", "chart"],
     ["pg", "ความก้าวหน้า", "list"],
@@ -4048,332 +4129,463 @@ const Teacher = (() => {
     ["st", "ตั้งค่า", "gear"],
   ];
   const ST = { locked: "ยังไม่เปิด", open: "เปิด", late: "รับส่งช้า", closed: "ปิดรับคะแนน" };
+  const LV_TXT = ["–", "๑", "๒", "✓"];
+  const LV_TIP = ["ยังไม่ผ่านด่าน ๑", "ผ่านด่าน ๑", "ผ่านด่าน ๒ รอวัดผล", "ส่งวัดผลแล้ว"];
+  const hc = (s) => { let h = 5381; for (const c of String(s)) h = (h * 33 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+  const ckey = () => "tcache:" + hc(S.code);
+  const isoAdd = (iso, k) => new Date((dayNum(iso) + k) * 864e5).toISOString().slice(0, 10);
+  const atText = (at) => (at ? `${thDate(at.slice(0, 10), { noy: true })} ${thn(at.slice(11, 16))} น.` : "");
+  const rooms = () => uniq(S.d.students.map((s) => s.cls).filter(Boolean)).sort((a, b) => String(a).localeCompare(String(b), "th", { numeric: true }));
+  const studs = () => S.d.students.filter((s) => !S.cls || s.cls === S.cls);
+  const qOf = (x) => `${x.no} ${x.id} ${x.name} ${x.cls}`.toLowerCase();
+  const num = (v) => { const f = parseFloat(v); return isFinite(f) ? f : -1; };
+  const pct = (a, n) => thn(n ? Math.round((a / n) * 100) : 0) + "%";
+  const setName = (s) => (s === "FIN" ? "ปลายภาค" : s === "MID" ? "กลางภาค" : /^U\d+/.test(s) ? "หน่วย " + thn(s.slice(1)) : s);
+  /** จำนวนชั้นที่ยังค้าง (นับเฉพาะชั้นที่เปิดแล้ว) */
+  const leftOf = (x) => S.d.units.reduce((n, u, i) => n + (u.status !== "locked" && chaseLvl(x, i) < 3 ? 1 : 0), 0);
+
   async function enter(code) {
-    S.code = code;
-    S.tab = "ov";
+    Object.assign(S, { code, tab: "ov", q: "", logs: null, items: null, d: null, wait: {} });
     $("#topbar").classList.add("hidden");
     $("#pv-banner").classList.add("hidden");
-    $("#scr-teacher").innerHTML = `<div class="t-top">${crestHTML(40)}<h1>แผงครู · หอไตรนามศัพท์</h1>
-      <button class="btn sm ghost" id="t-reload">โหลดใหม่</button><button class="btn sm ghost" id="t-exit">ออก</button></div>
+    $("#scr-teacher").innerHTML = `<div class="t-top">${crestHTML(40)}<div class="t-ttl"><h1>แผงครู · หอไตรนามศัพท์</h1><small id="t-at"></small></div>
+      <button class="btn sm ghost" id="t-reload">${ui("refresh", 16)} โหลดใหม่</button><button class="btn sm ghost" id="t-exit">ออก</button></div>
       <div class="t-tabs" id="t-tabs"></div><div id="t-body"></div>`;
     show("scr-teacher");
-    $("#t-body").innerHTML = '<div class="card center"><div class="spin"></div><p>กำลังโหลดข้อมูลทั้งห้อง\u2026</p></div>';
-    $("#t-tabs").innerHTML = TABS.map(
-      ([k, n, i]) => `<button data-t="${k}" class="${k === S.tab ? "on" : ""}">${ui(i, 15)} ${n}</button>`,
-    ).join("");
-    $$("#t-tabs [data-t]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          S.tab = b.dataset.t;
-          $$("#t-tabs button").forEach((x) => x.classList.toggle("on", x === b));
-          render();
-        }),
-    );
-    $("#t-exit").onclick = () => {
-      S.code = "";
-      S.d = null;
-      logout();
-    };
-    $("#t-reload").onclick = load;
-    await load();
+    $("#t-tabs").innerHTML = TABS.map(([k, n, i]) => `<button data-t="${k}" class="${k === S.tab ? "on" : ""}">${ui(i, 15)} ${n}</button>`).join("");
+    $$("#t-tabs [data-t]").forEach((b) => (b.onclick = () => setTab(b.dataset.t)));
+    $("#t-exit").onclick = () => { store(ckey(), null); S.code = ""; S.d = null; logout(); };
+    $("#t-reload").onclick = () => { S.logs = null; S.items = null; load(true); };
+    const c = store(ckey());
+    if (c && c.d && c.d.students) { S.d = c.d; S.day = c.d.today; stamp(`ข้อมูลเมื่อ ${atText(c.d.at)} · กำลังอัปเดต…`); render(); }
+    else $("#t-body").innerHTML = '<div class="card center"><div class="spin"></div><p>กำลังโหลดข้อมูลทั้งห้อง…</p></div>';
+    await load(false);
   }
-  async function load() {
+  function setTab(k) {
+    S.tab = k; S.q = "";
+    $$("#t-tabs button").forEach((x) => x.classList.toggle("on", x.dataset.t === k));
+    render();
+    window.scrollTo({ top: 0 });
+  }
+  function stamp(t) { const e = $("#t-at"); if (e) e.textContent = t; }
+  async function load(fresh) {
+    if (S.busy) return;
+    S.busy = true;
+    const btn = $("#t-reload"), had = !!S.d;
+    if (btn) btn.classList.add("busy");
+    if (had) stamp("กำลังอัปเดต…");
     try {
-      const d = await rpcRetry("teacherData", [S.code], 2);
+      const d = await rpcRetry("teacherData", [S.code, "core", { fresh: !!fresh }], 2);
       if (!d || !d.ok) {
-        $("#t-body").innerHTML = `<div class="card warn">โหลดข้อมูลไม่สำเร็จ: ${esc(d && (d.msg || d.reason))}</div>`;
+        const m = `โหลดข้อมูลไม่สำเร็จ: ${esc(d && (d.msg || d.reason))}`;
+        if (!had) $("#t-body").innerHTML = `<div class="card warn">${m}</div>`; else { toast(m.replace(/<[^>]+>/g, "")); stamp("ใช้ข้อมูลชุดเดิม"); }
         return;
       }
+      // แบ็กเอนด์รุ่นเก่าส่งกิจกรรม/วิเคราะห์ข้อสอบมาด้วยเลย
+      if (d.logs) S.logs = d.logs;
+      if (d.items) S.items = d.items;
       S.d = d;
-      const cls = uniq(d.students.map((s) => s.cls)).sort();
-      if (S.cls && !cls.includes(S.cls)) S.cls = "";
+      try { const keep = Object.assign({}, d); delete keep.logs; delete keep.items; store(ckey(), { d: keep }); } catch (e) { }
+      if (S.cls && !rooms().includes(S.cls)) S.cls = "";
       if (!S.day) S.day = d.today;
-      render();
+      stamp(`ข้อมูลเมื่อ ${atText(d.at) || "ล่าสุด"}${d.cached ? " · กด “โหลดใหม่” เพื่อดึงล่าสุด" : ""}`);
+      // ระหว่างครูกรอกฟอร์ม ไม่วาดทับ
+      if (!had || !["gr", "ro", "st"].includes(S.tab)) render();
+      if (!S.logs) loadPart("logs");
     } catch (e) {
-      $("#t-body").innerHTML =
-        `<div class="card warn">เชื่อมต่อไม่สำเร็จ แสดงข้อมูลบางส่วนไม่ได้ (${esc(e.message)}) <button class="btn sm" onclick="Teacher.load()">ลองใหม่</button></div>`;
+      if (!had) $("#t-body").innerHTML = `<div class="card warn">เชื่อมต่อไม่สำเร็จ (${esc(e.message)}) <button class="btn sm" onclick="Teacher.load()">ลองใหม่</button></div>`;
+      else { toast("เชื่อมต่อไม่สำเร็จ ใช้ข้อมูลชุดเดิมไปก่อน"); stamp("ใช้ข้อมูลชุดเดิม (เน็ตหลุด)"); }
+    } finally {
+      S.busy = false;
+      if (btn) btn.classList.remove("busy");
     }
   }
-  function clsFilter() {
-    const cls = uniq(S.d.students.map((s) => s.cls)).sort();
-    return `<div class="field"><label>ห้อง</label><select id="t-cls"><option value="">ทุกห้อง</option>${cls.map((c) => `<option ${c === S.cls ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>`;
-  }
-  const studs = () => S.d.students.filter((s) => !S.cls || s.cls === S.cls);
-  function bindCls() {
-    const s = $("#t-cls");
-    if (s)
-      s.onchange = () => {
-        S.cls = s.value;
-        render();
-      };
+  /** โหลดส่วนเสริมเบื้องหลัง: logs (กิจกรรม ๑๔ วัน) · items (ข้อที่ผิดมาก) */
+  async function loadPart(k) {
+    if (S.wait[k]) return;
+    S.wait[k] = 1;
+    try {
+      const r = await rpcRetry("teacherData", [S.code, k], 2);
+      S[k] = r && r.ok && r[k] ? r[k] : [];
+    } catch (e) { S[k] = []; }
+    S.wait[k] = 0;
+    if (S.tab === "ov" || (k === "logs" && S.tab === "lg") || (k === "items" && S.tab === "it")) render();
   }
   function render() {
     const d = S.d;
     if (!d) return;
-    const f = { ov: ov, pg: pg, sc: sc, lg: lg, it: it, gr: gr, ro: ro, st: st }[S.tab];
+    const f = { ov, pg, sc, lg, it, gr, ro, st }[S.tab];
     $("#t-body").innerHTML = f(d);
-    bindCls();
-    (BIND[S.tab] || (() => {}))();
+    bindCommon();
+    (BIND[S.tab] || (() => { }))();
+    if (S.tab === "lg" && !S.logs) loadPart("logs");
+    if (S.tab === "it" && !S.items) loadPart("items");
   }
-  function ov(d) {
-    const cur = d.units.filter((u) => u.status === "open" || u.status === "late").pop() || d.units[0];
-    const i = d.units.indexOf(cur),
-      s = studs(),
-      p1 = s.filter((x) => x.p[i] && x.p[i][0]).length,
-      p2 = s.filter((x) => x.p[i] && x.p[i][1]).length;
-    return `<div class="card"><h2>${ui("chart", 20)} ภาพรวม \xb7 วันนี้ ${thDate(d.today, {
-      wd: true,
-    })}</h2>${clsFilter()}\n      <div class="kpi"><div>นักเรียน<b>${thn(s.length)}</b></div><div>ชั้นปัจจุบัน<b>${thn(cur.u)}</b></div><div>ผ่านด่าน ๑<b>${thn(p1)}</b></div><div>ส่งด่านวัดผล<b>${thn(p2)}</b></div><div>กำลังสอบอยู่<b>${thn(d.live.length)}</b></div><div>ใบเกียรติบัตร<b>${thn(d.certs.length)}</b></div></div>
-      <div class="row wrapf" style="margin-top:10px"><button class="btn green" id="t-chase">${ui("bell", 18)} ตารางทวงงาน (ส่งไลน์)</button><span class="small muted">ตารางแบบความก้าวหน้า ห้องละ ๑ แผ่น บอกว่าใครค้างด่าน ๑ / ด่าน ๒ / ด่านวัดผล ชั้นไหน</span></div></div>\n      ${
-      d.live.length
-        ? `<div class="card"><h3>กำลังสอบอยู่ตอนนี้</h3><div class="scroll"><table class="tt"><tr><th>รหัส</th><th>ชื่อ</th><th>ชุด</th><th>ครั้ง</th><th>ทำแล้ว</th><th>เริ่ม</th><th></th></tr>${d.live
-            .map((l) => {
-              const st = d.students.find((x) => x.nid === l.id) || {};
-              return `<tr><td>${esc(st.id || l.id)}</td><td>${esc(st.name || "")}</td><td>${l.set === "FIN" ? "ปลายภาค" : l.set === "MID" ? "กลางภาค" : "ห" + l.set.slice(1)}</td><td class="c">${l.att}</td><td class="c">${l.idx}/${l.n}</td><td>${esc(l.t0.slice(11))}</td><td><button class="btn sm ghost" data-clr="${esc(st.id || l.id)}|${l.set}">ล้าง</button></td></tr>`;
-            })
-            .join(
-              "",
-            )}</table></div><p class="small muted">\u201cล้าง\u201d ใช้เมื่อเครื่องนักเรียนเสียและต้องเริ่มใหม่ (คำตอบที่ทำค้างจะหาย และไม่นับครั้ง)</p></div>`
-        : ""
-    }\n      <div class="card"><h3>${ui("cal", 18)} ปฏิทินเปิดห้อง (แก้วันได้ในแท็บ \u201cหน่วย\u201d ของชีต)</h3><div class="scroll"><table class="tt"><tr><th>ชั้น</th><th>เรื่อง</th><th>เปิด</th><th>ปิดด่านวัดผล</th><th>สถานะ</th></tr>\n      ${d.units
-      .map(
-        (u) =>
-          `<tr><td class="c">${u.u}</td><td>${esc(u.title)}</td><td>${thDate(u.open, {
-            wd: true,
-          })}</td><td>${thDate(u.due, { wd: true })}</td><td>${ST[u.status]}</td></tr>`,
-      )
-      .join("")}\n      <tr><td class="c">กลาง</td><td>สอบกลางภาค</td><td>${thDate(d.mid.open, { wd: true })}</td><td>${thDate(
-      d.mid.close,
-      { wd: true },
-    )}</td><td>${
-      { open: "เปิด", locked: "ยังไม่เปิด", closed: "ปิด", none: "-" }[d.mid.status]
-    }</td></tr></table></div></div>\n      <div class="card"><h3>คลังข้อสอบที่ตรวจแล้ว (ใช้ได้จริง)</h3><div class="scroll"><table class="tt"><tr><th>หน่วย</th><th>ข้อฝึก</th><th>ด่านวัดผล</th><th>กลางภาค</th><th>จับผิด AI</th></tr>${d.bank.map((b) => `<tr><td class="c">${b.u}</td><td class="c">${b.practice}</td><td class="c ${b.test < d.cfg.testN ? "n" : ""}">${b.test}</td><td class="c ${b.mid < 4 ? "n" : ""}">${b.mid}</td><td class="c">${b.ai}</td></tr>`).join("")}</table></div>\n      <p class="small muted">ด่านวัดผลต้องมีอย่างน้อย ${d.cfg.testN} ข้อต่อหน่วย (มีมากกว่าจะสุ่มต่างกันแต่ละคน) \xb7 กลางภาคควรมีหน่วยละ ๘ ข้อขึ้นไป (ชุด = กลางภาค)</p></div>`;
+
+  /* ---------- ชิ้นส่วนร่วม ---------- */
+  function tools(o) {
+    o = o || {};
+    const r = rooms();
+    return `<div class="t-tools">${o.noCls ? "" : `<label class="t-sel">${ui("users", 16)}<select id="t-cls" aria-label="เลือกห้อง"><option value="">ทุกห้อง</option>${r.map((c) => `<option ${c === S.cls ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>`}
+      ${o.search ? `<label class="t-search">${ui("search", 16)}<input id="t-q" type="search" placeholder="ค้นหาชื่อ รหัส หรือเลขที่" value="${esc(S.q)}" aria-label="ค้นหา"></label>` : ""}
+      ${o.extra || ""}${o.csv ? `<button class="btn sm ghost" data-csv="${o.csv}">${ui("download", 16)} ส่งออก CSV</button>` : ""}</div>`;
   }
-  function pg(d) {
-    const s = studs();
-    return `<div class="card"><h2>ความก้าวหน้า (๑ = ผ่าน)</h2>${clsFilter()}<div class="scroll"><table class="tt"><tr><th>เลขที่</th><th>ชื่อ-นามสกุล</th>${d.units.map((u) => `<th>ห${u.u}<br>๑ ๒</th>`).join("")}<th>กลาง</th><th>ปลาย</th></tr>\n      ${s.map((x) => `<tr><td class="c">${esc(x.no)}</td><td>${esc(x.name)}</td>${x.p.map((p) => `<td class="c ${p[1] ? "y" : p[0] ? "" : "n"}">${p[0] ? "1" : "\xb7"} ${p[1] ? "1" : "\xb7"}</td>`).join("")}<td class="c ${x.mid ? "y" : "n"}">${x.mid ? "1" : "\xb7"}</td><td class="c ${x.fin ? "y" : "n"}">${x.fin ? "1" : "\xb7"}</td></tr>`).join("")}</table></div></div>`;
+  function th(label, key, cls) {
+    const o = S.sort[S.tab], on = o && o.k === key;
+    return `<th class="${cls || ""} sortable${on ? " on" : ""}" data-sort="${key}">${label}<i>${on ? (o.dir > 0 ? "▲" : "▼") : "↕"}</i></th>`;
   }
-  function sc(d) {
-    const s = studs();
-    return `<div class="card"><h2>คะแนนเก็บจากเกม (หน่วยละ ${d.cfg.unitPts} \xb7 กลางภาค ${d.cfg.midPts})</h2>${clsFilter()}\n      <div class="row wrapf"><button class="btn sm" id="t-csv">${ui("download", 16)} ส่งออก CSV</button><button class="btn sm ghost" id="t-copy">คัดลอกตาราง</button></div>\n      <div class="scroll" style="margin-top:8px"><table class="tt"><tr><th>เลขที่</th><th>รหัส</th><th>ชื่อ-นามสกุล</th>${d.units.map((u) => `<th>ห${u.u}</th>`).join("")}<th>กลางภาค</th><th>ปลายภาค</th><th>รวม</th></tr>\n      ${s.map((x) => `<tr><td class="c">${esc(x.no)}</td><td>${esc(x.id)}</td><td>${esc(x.name)}</td>${x.pts.map((p, i) => `<td class="c" title="${esc(x.note[i])}">${p === "" ? '<span class="n">\xb7</span>' : esc(p) + (x.note[i] && /ส่งช้า/.test(x.note[i]) ? "*" : "")}</td>`).join("")}<td class="c">${esc(x.midPts)}</td><td class="c">${esc(x.finPts || "")}</td><td class="c"><b>${esc(x.total)}</b></td></tr>`).join("")}</table></div>\n      <p class="small muted">* มีครั้งที่ส่งช้า (ชี้ที่ตัวเลขเพื่อดูหมายเหตุ) \xb7 รายละเอียดก่อนเรียน/ครั้งที่ ๑\u2013๒ อยู่ในแท็บ \u201cคะแนน_${esc(d.tag)}\u201d ของชีต</p></div>`;
-  }
-  function csv() {
-    const d = S.d,
-      rows = [
-        ["เลขที่", "รหัส", "ชื่อ-นามสกุล", "ชั้น"]
-          .concat(
-            d.units.flatMap((u) => ["ห" + u.u + " ก่อนเรียน", "ห" + u.u + " ครั้งที่1", "ห" + u.u + " ครั้งที่2", "ห" + u.u + " คะแนน"]),
-          )
-          .concat(["กลางภาค", "รวม"]),
-      ];
-    studs().forEach((x) =>
-      rows.push(
-        [x.no, x.id, x.name, x.cls].concat(d.units.flatMap((u, i) => [x.pre[i], x.a1[i], x.a2[i], x.pts[i]])).concat([x.midPts, x.total]),
-      ),
-    );
-    return rows.map((r) => r.map((v) => (/[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v)).join(",")).join("\n");
-  }
-  function lg(d) {
-    const days = uniq(d.logs.map((l) => l[0]))
-      .sort()
-      .reverse();
-    if (!days.includes(S.day) && days.length) S.day = days[0];
-    const L = d.logs.filter((l) => l[0] === S.day && (!S.cls || l[4] === S.cls)),
-      by = {};
-    L.forEach((l) => {
-      const k = l[2];
-      (by[k] = by[k] || { name: l[3], cls: l[4], acts: [] }).acts.push(l);
+  const byClsNo = (a, b) => String(a.cls).localeCompare(String(b.cls), "th", { numeric: true }) || String(a.no).localeCompare(String(b.no), "th", { numeric: true });
+  function sorted(list, defs) {
+    const a = list.slice().sort(byClsNo), o = S.sort[S.tab];
+    if (!o || !defs[o.k]) return a;
+    return a.sort((x, y) => {
+      const p = defs[o.k](x), q = defs[o.k](y);
+      return o.dir * (typeof p === "number" && typeof q === "number" ? p - q : String(p).localeCompare(String(q), "th", { numeric: true }));
     });
-    const names = Object.keys(by).sort((a, b) => by[a].cls.localeCompare(by[b].cls) || by[a].name.localeCompare(by[b].name));
-    return `<div class="card"><h2>${ui("cal", 20)} กิจกรรมรายวัน</h2><p class="small muted">วันไหน นักเรียนคนใด ห้องใด เข้าร่วมกิจกรรมอะไร (ย้อนหลัง ๑๔ วัน ข้อมูลเต็มอยู่ในแท็บ \u201cบันทึก_${esc(d.tag)}\u201d)</p>\n      <div class="row wrapf"><div class="field grow"><label>วันที่</label><select id="t-day">${days
-      .map(
-        (x) =>
-          `<option value="${x}" ${x === S.day ? "selected" : ""}>${thDate(x, {
-            wd: true,
-          })}</option>`,
-      )
-      .join(
-        "",
-      )}</select></div><div class="grow">${clsFilter()}</div></div>\n      <div class="kpi"><div>เข้าร่วม<b>${thn(names.length)} คน</b></div><div>ผ่านด่าน ๑<b>${thn(L.filter((l) => /ผ่านด่าน ๑/.test(l[5])).length)}</b></div><div>ส่งด่านวัดผล<b>${thn(L.filter((l) => /ส่งด่านวัดผล/.test(l[5])).length)}</b></div></div>\n      <div class="scroll" style="margin-top:8px"><table class="tt"><tr><th>ชั้น</th><th>ชื่อ-นามสกุล</th><th>กิจกรรมที่ทำ</th></tr>${
-      names
-        .map(
-          (k) =>
-            `<tr><td>${esc(by[k].cls)}</td><td>${esc(by[k].name)}</td><td style="white-space:normal">${uniq(
-              by[k].acts.map((a) => a[5] + (a[6] ? " (" + a[6] + ")" : "")),
-            )
-              .reverse()
-              .map(esc)
-              .join(" \xb7 ")}</td></tr>`,
-        )
-        .join("") || '<tr><td colspan="3" class="c n">ไม่มีกิจกรรม</td></tr>'
-    }</table></div></div>`;
   }
-  function it(d) {
-    return `<div class="card"><h2>ข้อที่ตอบผิดมากที่สุด</h2><p class="small muted">ใช้สอนซ่อมในคาบ ๑ ของสัปดาห์ถัดไป \xb7 ข้อที่คนเก่งก็ตอบผิดมาก อาจกำกวม ควรตรวจในแท็บ \u201cคลังข้อสอบ\u201d</p><div class="scroll"><table class="tt"><tr><th>หน่วย</th><th>รหัสข้อ</th><th>โจทย์</th><th>ตอบ</th><th>ผิด</th></tr>\n      ${d.items.map((x) => `<tr><td class="c">${x.u}</td><td>${esc(x.id)}</td><td style="white-space:normal">${esc(x.q)}</td><td class="c">${x.n}</td><td class="c"><b>${Math.round((x.w / x.n) * 100)}%</b></td></tr>`).join("") || '<tr><td colspan="5" class="c n">ยังไม่มีผลสอบ</td></tr>'}</table></div></div>`;
+  const legend = () => `<div class="t-legend">${[3, 2, 1, 0].map((v) => `<span><i class="lvc lv${v}">${LV_TXT[v]}</i>${LV_TIP[v]}</span>`).join("")}</div>`;
+  const stuBtn = (x) => `<button class="lnk" data-stu="${esc(x.id)}">${esc(x.name)}</button>`;
+  function stackRow(label, sub, c, n) {
+    return `<div class="ts-row"><span class="ts-l">${label}<small>${sub || ""}</small></span><div class="ts-bar">${[3, 2, 1, 0]
+      .map((v) => (c[v] ? `<i class="lv${v}" style="width:${(c[v] / n) * 100}%" title="${LV_TIP[v]} ${c[v]} คน">${c[v] / n >= 0.09 ? thn(c[v]) : ""}</i>` : ""))
+      .join("")}</div><b class="ts-p" title="ส่งวัดผลแล้ว">${pct(c[3], n)}</b></div>`;
   }
-  function gr(d) {
-    return `<div class="card"><h2>${ui("key", 20)} สิทธิ์พิเศษรายคน</h2><p class="small muted">เช่น ลาป่วยจึงไม่หักคะแนนส่งช้า เครื่องเสียจึงให้สอบเพิ่ม หรือเปิดด่านที่ปิดแล้วให้รายคน</p>\n      <div class="field"><label>รหัสนักเรียน</label><input id="g-id" inputmode="numeric"></div>\n      <div class="field"><label>ชุด</label><select id="g-set">${d.units.map((u) => `<option value="ห${u.u}">หน่วย ${u.u}</option>`).join("")}<option value="กลางภาค">สอบกลางภาค</option><option value="ปลายภาค">สอบปลายภาค</option></select></div>\n      <div class="field"><label>สิทธิ์</label><select id="g-type"><option>ไม่หักส่งช้า</option><option>สอบเพิ่ม 1 ครั้ง</option><option>เปิดหลังปิด</option></select></div>\n      <div class="field"><label>หมายเหตุ</label><input id="g-note" placeholder="เช่น ลาป่วย ๒\u2013๓ พ.ย."></div>\n      <button class="btn" id="g-add">บันทึกสิทธิ์</button></div>\n      <div class="card"><h3>สิทธิ์ที่ให้แล้ว</h3><div class="scroll"><table class="tt"><tr><th>รหัส</th><th>ชุด</th><th>สิทธิ์</th><th>หมายเหตุ</th><th>เมื่อ</th></tr>${d.grants.map((g) => `<tr>${g.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("") || '<tr><td colspan="5" class="c n">ยังไม่มี</td></tr>'}</table></div></div>`;
+  const spin = (t) => `<p class="center small muted t-wait"><span class="spin"></span> ${t || "กำลังโหลด…"}</p>`;
+  function filterRows() {
+    const q = S.q.trim().toLowerCase();
+    let shown = 0;
+    $$("#t-body tr[data-q]").forEach((tr) => { const ok = !q || tr.dataset.q.includes(q); tr.style.display = ok ? "" : "none"; if (ok) shown++; });
+    const c = $("#t-count");
+    if (c) c.textContent = thn(shown) + " รายการ";
   }
-  function ro(d) {
-    return `<div class="card"><h2>${ui("users", 20)} ทะเบียนนักเรียน (${thn(d.students.length)} คน)</h2><p class="small muted">วางจาก Excel/ชีต ทีละบรรทัด: เลขที่ รหัส ชื่อ-นามสกุล ชั้น (คั่นด้วยแท็บหรือจุลภาค) รหัสเดิมจะถูกแก้ไข รหัสใหม่จะเพิ่ม</p>\n      <div class="field"><textarea id="r-paste" placeholder="1\t65001\tสามเณรตัวอย่าง ใจดี\tม.1/1"></textarea></div><button class="btn" id="r-imp">นำเข้า</button></div>\n      <div class="card">${clsFilter()}<div class="scroll"><table class="tt"><tr><th>เลขที่</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>ชั้น</th></tr>${studs()
-      .map((x) => `<tr><td class="c">${esc(x.no)}</td><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.cls)}</td></tr>`)
-      .join("")}</table></div></div>`;
+  function tableCSV(t) {
+    return $$("tr", t)
+      .filter((tr) => tr.style.display !== "none")
+      .map((tr) => $$("th,td", tr).filter((c) => !c.classList.contains("noexp"))
+        .map((c) => { const v = c.innerText.replace(/[↕▲▼]/g, "").replace(/\s+/g, " ").trim(); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","))
+      .join("\n");
   }
-  function st(d) {
-    const f = (k, v, h, type) =>
-      `<div class="field"><label>${esc(k)}${h ? " \u2014 " + esc(h) : ""}</label><input data-cfg="${esc(k)}" value="${esc(v)}" ${type ? 'type="' + type + '"' : ""}></div>`;
-    return (
-      `<div class="card"><h2>${ui("gear", 20)} ตั้งค่าที่ใช้บ่อย</h2>\n      ${f("รหัสห้องสอบกลางภาค", d.room, "ประกาศหน้าห้องวันสอบ")}${f("วันเปิดสอบกลางภาค", d.mid.open, "ปปปป-ดด-วว")}${f("วันปิดสอบกลางภาค", d.mid.close, "ปปปป-ดด-วว")}\n      ${f("วันเปิดหน่วยที่ 1", d.units[0] && d.units[0].open, "หน่วยถัดไปเปิดทุก ๗ วัน")}${f("ตัวคูณคะแนนส่งช้า", d.cfg.lateMult)}${f("ผู้ลงนาม", d.cfg.signer)}${f("ตำแหน่งผู้ลงนาม", d.cfg.signerRole)}${f("ชื่อโรงเรียน", d.cfg.school)}\n      ${f("ปีการศึกษา", d.cfg.year, "ขึ้นปีใหม่: เปลี่ยนค่านี้ ระบบสร้างแท็บผลปีใหม่ให้เอง")}${f("ภาคเรียน", d.cfg.term)}\n      <button class="btn" id="s-save">บันทึกการตั้งค่า</button><p class="small muted">ค่าอื่น ๆ (จำนวนข้อ เวลา เกณฑ์ผ่าน) แก้ได้ในแท็บ \u201cตั้งค่า\u201d ของชีต \xb7 เนื้อหา ข้อสอบ ตารางแจก แก้ในแท็บของชีตได้ทันที (ไม่ต้องแก้โค้ด)</p></div>\n      <div class="card"><h3>ทดลองเล่นแบบนักเรียน</h3><p class="small muted">เปิดทุกชั้น ไม่บันทึกลงชีต ใช้ตรวจเนื้อหาก่อนเปิดให้นักเรียน</p><button class="btn blue" id="s-pv">${ui("play", 16)} ทดลองเล่น</button></div>\n      <div class="card"><h3>ค้นเลขที่ใบเกียรติบัตร</h3><div class="field"><input id="s-cno" placeholder="เช่น บ21202-2569-ห03-65001"></div><div id="s-cres" class="small"></div></div>\n      <div class="card"><h3>ระบบ</h3><div class="row wrapf"><button class="btn sm ghost" id="s-setup">ติดตั้ง/ซ่อมแท็บ</button><button class="btn sm ghost" id="s-ref">ล้างแคชเนื้อหา</button><button class="btn sm ghost" id="s-code">เปลี่ยนรหัสครู</button></div><div id="s-rep" class="small muted"></div></div>` +
-      v5TeacherSettings(d)
-    );
+  function download(name, text) {
+    try {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv" }));
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    } catch (e) {
+      toast("ดาวน์โหลดไม่ได้ในเบราว์เซอร์นี้");
+    }
+  }
+  function bindCommon() {
+    const s = $("#t-cls");
+    if (s) s.onchange = () => { S.cls = s.value; render(); };
+    const q = $("#t-q");
+    if (q) q.oninput = () => { S.q = q.value; filterRows(); };
+    filterRows();
+    $$("#t-body [data-sort]").forEach((h) => (h.onclick = () => {
+      const o = S.sort[S.tab], k = h.dataset.sort;
+      S.sort[S.tab] = o && o.k === k ? { k, dir: -o.dir } : { k, dir: ["left", "total", "w", "n"].includes(k) ? -1 : 1 };
+      render();
+    }));
+    $$("#t-body [data-csv]").forEach((b) => (b.onclick = () => {
+      const t = $("#" + b.dataset.csv);
+      if (t) download(`${b.dataset.csv.replace("t-", "หอไตร_")}_${S.d.tag}${S.cls ? "_" + S.cls : ""}.csv`, tableCSV(t));
+    }));
+    $("#t-body").onclick = (e) => {
+      const b = e.target.closest("[data-stu]");
+      if (b) openStudent(b.dataset.stu);
+    };
   }
   async function act(a, p, okMsg) {
     try {
       const r = await rpcRetry("teacherAction", [S.code, a, p], 2);
-      if (r && r.ok) {
-        toast(okMsg || "บันทึกแล้ว");
-        return r;
-      }
-      toast("ไม่สำเร็จ: " + (r && (r.msg || r.reason)));
+      if (r && r.ok) { toast(okMsg || "บันทึกแล้ว"); return r; }
+      toast(r && r.reason === "BAD_ACTION" ? "ต้องอัปเดต Code.gs รุ่นใหม่ก่อนจึงใช้ปุ่มนี้ได้" : "ไม่สำเร็จ: " + (r && (r.msg || r.reason)));
     } catch (e) {
       toast("เชื่อมต่อไม่สำเร็จ");
     }
     return null;
   }
+
+  /* ---------- ภาพรวม (แดชบอร์ด) ---------- */
+  function ov(d) {
+    const s = studs(), n = s.length || 1;
+    const cur = d.units.filter((u) => u.status === "open" || u.status === "late").pop() || d.units[0];
+    const ci = d.units.indexOf(cur);
+    const at = (m) => s.filter((x) => chaseLvl(x, ci) >= m).length;
+    const T = chaseTarget(d, S.cls);
+    const tot = s.map((x) => parseFloat(x.total)).filter(isFinite);
+    const avg = tot.length ? thn((tot.reduce((a, b) => a + b, 0) / tot.length).toFixed(1)) : "–";
+    const K = [
+      ["นักเรียน", thn(s.length), S.cls ? "ห้อง " + S.cls : thn(rooms().length) + " ห้อง", "sky"],
+      ["ชั้นปัจจุบัน", cur ? thn(cur.u) : "–", cur ? cur.title : "", "gold"],
+      [`ผ่านด่าน ๑ · ชั้น ${thn(cur.u)}`, pct(at(1), s.length), `${thn(at(1))} จาก ${thn(s.length)} คน`, "green"],
+      [`ส่งวัดผล · ชั้น ${thn(cur.u)}`, pct(at(3), s.length), `${thn(at(3))} จาก ${thn(s.length)} คน`, "pink"],
+      ["ยังค้างงาน", thn(T ? T.list.length : 0), T ? `รวม ${thn(T.tasks)} งาน` : "ไม่มีชั้นที่เปิด", T && T.list.length ? "red" : "green"],
+      ["คะแนนเฉลี่ย", avg, "คะแนนรวมจากเกม", "sky"],
+      ["กำลังสอบอยู่", thn(d.live.length), "คน", "gold"],
+      ["เกียรติบัตร", thn(d.certs.length), "ใบ ในปีนี้", "green"],
+    ];
+    const kpi = `<div class="t-kpis">${K.map(([l, v, sub, c]) => `<div class="tkc tk-${c}"><span>${l}</span><b>${v}</b><small>${esc(sub || "")}</small></div>`).join("")}</div>`;
+    const chase = T
+      ? `<div class="card t-alert${T.list.length ? "" : " ok"}"><div class="t-alert-h"><div><h3>${ui("bell", 18)} ต้องตามงาน</h3>
+        <p class="small muted">ชั้นที่เปิดอยู่: ${T.open.map((u) => thn(u.u)).join(", ")} · ค้าง ${thn(T.list.length)} คน (${thn(T.tasks)} งาน) · แตะชื่อเพื่อดูรายละเอียด</p></div>
+        <button class="btn green sm" id="t-chase">${ui("bell", 16)} ตารางทวงงาน (ส่งไลน์)</button></div>
+        ${T.list.length ? `<div class="t-chips">${T.list.slice(0, 60).map((x) => `<button class="t-chip lv${Math.min(...x.todo.map((t) => t.lv))}" data-stu="${esc(x.id)}">${esc(x.name)}<small>${S.cls ? "" : esc(x.cls) + " · "}ค้าง ${thn(x.todo.length)} ชั้น</small></button>`).join("")}${T.list.length > 60 ? `<span class="small muted">และอีก ${thn(T.list.length - 60)} คน (ดูในแท็บความก้าวหน้า)</span>` : ""}</div>` : '<p class="okbox">ทุกคนส่งงานครบแล้ว เยี่ยมมาก!</p>'}</div>`
+      : "";
+    const U = d.units.map((u, i) => ({ u, i })).filter((x) => x.u.status !== "locked");
+    const cnt = (list, i) => { const c = [0, 0, 0, 0]; list.forEach((x) => c[chaseLvl(x, i)]++); return c; };
+    const units = U.length ? `<div class="card"><h3>${ui("chart", 18)} ความคืบหน้ารายชั้น</h3>${legend()}<div class="t-stack">${U.map(({ u, i }) => stackRow(`ชั้น ${thn(u.u)}`, ST[u.status], cnt(s, i), n)).join("")}</div></div>` : "";
+    const R = rooms();
+    const room = !S.cls && R.length > 1 && cur
+      ? `<div class="card"><h3>${ui("users", 18)} เปรียบเทียบห้อง · ชั้น ${thn(cur.u)}</h3><div class="t-stack">${R.map((r) => { const ss = d.students.filter((x) => x.cls === r); return stackRow(`ห้อง ${esc(r)}`, thn(ss.length) + " คน", cnt(ss, ci), ss.length || 1); }).join("")}</div></div>`
+      : "";
+    const actv = `<div class="card"><h3>${ui("cal", 18)} นักเรียนที่เข้าเล่น ๑๔ วันล่าสุด</h3>${S.logs ? actChart(d) : spin("กำลังโหลดกิจกรรม…")}</div>`;
+    const live = d.live.length
+      ? `<div class="card"><h3>กำลังสอบอยู่ตอนนี้</h3><div class="scroll"><table class="tt"><tr><th>รหัส</th><th>ชื่อ</th><th>ชุด</th><th>ครั้ง</th><th>ทำแล้ว</th><th>เริ่ม</th><th></th></tr>${d.live
+        .map((l) => { const x = d.students.find((y) => y.nid === l.id) || {}; return `<tr><td>${esc(x.id || l.id)}</td><td>${x.id ? stuBtn(x) : ""}</td><td>${setName(l.set)}</td><td class="c">${l.att}</td><td class="c">${l.idx}/${l.n}</td><td>${esc(l.t0.slice(11))}</td><td><button class="btn sm ghost" data-clr="${esc(x.id || l.id)}|${l.set}">ล้าง</button></td></tr>`; })
+        .join("")}</table></div><p class="small muted">“ล้าง” ใช้เมื่อเครื่องนักเรียนเสียและต้องเริ่มใหม่ (คำตอบที่ทำค้างจะหาย และไม่นับครั้ง)</p></div>`
+      : "";
+    const cal = `<details class="card t-more"><summary>${ui("cal", 18)} ปฏิทินเปิดชั้นและสอบ</summary><div class="scroll"><table class="tt"><tr><th>ชั้น</th><th>เรื่อง</th><th>เปิด</th><th>ปิดด่านวัดผล</th><th>สถานะ</th></tr>${d.units
+      .map((u) => `<tr><td class="c">${thn(u.u)}</td><td>${esc(u.title)}</td><td>${thDate(u.open, { wd: true })}</td><td>${thDate(u.due, { wd: true })}</td><td><span class="t-st st-${u.status}">${ST[u.status]}</span></td></tr>`)
+      .join("")}<tr><td class="c">กลาง</td><td>สอบกลางภาค</td><td>${thDate(d.mid.open, { wd: true })}</td><td>${thDate(d.mid.close, { wd: true })}</td><td>${{ open: "เปิด", locked: "ยังไม่เปิด", closed: "ปิด", none: "-" }[d.mid.status]}</td></tr></table></div><p class="small muted">แก้วันได้ในแท็บ “หน่วย” ของชีต หรือแท็บตั้งค่า</p></details>`;
+    const bank = `<details class="card t-more"><summary>${ui("book", 18)} คลังข้อสอบที่ตรวจแล้ว (ใช้ได้จริง)</summary><div class="scroll"><table class="tt"><tr><th>หน่วย</th><th>ข้อฝึก</th><th>ด่านวัดผล</th><th>กลาง/ปลายภาค</th><th>จับผิด AI</th></tr>${d.bank
+      .map((b) => `<tr><td class="c">${thn(b.u)}</td><td class="c">${b.practice}</td><td class="c ${b.test < d.cfg.testN ? "bad" : ""}">${b.test}</td><td class="c ${b.mid < 4 ? "bad" : ""}">${b.mid}</td><td class="c">${b.ai}</td></tr>`)
+      .join("")}</table></div><p class="small muted">ด่านวัดผลต้องมีอย่างน้อย ${d.cfg.testN} ข้อต่อหน่วย · กลางภาคควรมีหน่วยละ ๘ ข้อขึ้นไป · ช่องสีแดง = ยังไม่พอ</p></details>`;
+    return `<div class="card t-hero"><div class="t-hero-h"><h2>${ui("chart", 20)} ภาพรวม · ${thDate(d.today, { wd: true })}</h2>${tools()}</div>${kpi}</div>${chase}<div class="t-2col">${units}${room || actv}</div>${room ? actv : ""}${live}${cal}${bank}`;
+  }
+  function actChart(d) {
+    const days = [];
+    for (let k = 13; k >= 0; k--) days.push(isoAdd(d.today, -k));
+    const by = {};
+    S.logs.forEach((l) => { if (S.cls && l[4] !== S.cls) return; (by[l[0]] = by[l[0]] || new Set()).add(l[2]); });
+    const c = days.map((x) => (by[x] ? by[x].size : 0)), max = Math.max(1, ...c);
+    return `<div class="t-cols">${days.map((x, k) => `<button class="tc${x === d.today ? " today" : ""}" data-day="${x}" title="${thDate(x, { wd: true })}: ${c[k]} คน"><b>${c[k] ? thn(c[k]) : ""}</b><i style="height:${Math.max(c[k] ? 6 : 2, (c[k] / max) * 100)}%"></i><span>${thn(+x.slice(8))}</span></button>`).join("")}</div><p class="small muted center">แตะแท่งเพื่อดูว่าวันนั้นใครทำอะไร</p>`;
+  }
+
+  /* ---------- ความก้าวหน้า ---------- */
+  function pg(d) {
+    const U = d.units.map((u, i) => ({ u, i }));
+    const rows = sorted(studs(), { no: (x) => x.no, name: (x) => x.name, left: leftOf });
+    return `<div class="card"><h2>${ui("list", 20)} ความก้าวหน้า <small class="muted" id="t-count"></small></h2>${tools({ search: 1, csv: "t-pg" })}${legend()}
+      <div class="scroll"><table class="tt tt-pg" id="t-pg"><thead><tr>${th("เลขที่", "no", "c")}${th("ชื่อ-นามสกุล", "name", "stk")}${U.map(({ u }) => `<th class="c${u.status === "locked" ? " dim" : ""}" title="${esc(u.title)} · ${ST[u.status]}">ชั้น ${thn(u.u)}</th>`).join("")}<th class="c">กลาง</th><th class="c">ปลาย</th>${th("ค้าง", "left", "c")}</tr></thead><tbody>
+      ${rows.map((x) => { const L = leftOf(x); return `<tr data-q="${esc(qOf(x))}"><td class="c">${esc(x.no)}</td><td class="stk">${stuBtn(x)}<small>${esc(x.cls)}</small></td>${U.map(({ u, i }) => { const v = chaseLvl(x, i); return u.status === "locked" && !v ? '<td class="c dim">·</td>' : `<td class="c"><span class="lvc lv${v}" title="${LV_TIP[v]}">${LV_TXT[v]}</span></td>`; }).join("")}<td class="c">${x.mid ? '<span class="lvc lv3">✓</span>' : '<span class="dim">·</span>'}</td><td class="c">${x.fin ? '<span class="lvc lv3">✓</span>' : '<span class="dim">·</span>'}</td><td class="c"><b class="${L ? "t-red" : "t-grn"}">${L ? thn(L) : "ครบ"}</b></td></tr>`; }).join("")}
+      </tbody></table></div></div>`;
+  }
+
+  /* ---------- คะแนน ---------- */
+  function sc(d) {
+    const s = studs(), rows = sorted(s, { no: (x) => x.no, name: (x) => x.name, total: (x) => num(x.total), mid: (x) => num(x.midPts) });
+    const mean = (vals) => { const v = vals.map(parseFloat).filter(isFinite); return v.length ? thn((v.reduce((a, b) => a + b, 0) / v.length).toFixed(1)) : "–"; };
+    return `<div class="card"><h2>${ui("star", 20)} คะแนนเก็บจากเกม <small class="muted" id="t-count"></small></h2><p class="small muted">หน่วยละ ${d.cfg.unitPts} คะแนน · กลางภาค ${d.cfg.midPts} · * = มีครั้งที่ส่งช้า (ชี้ที่ตัวเลขเพื่อดูหมายเหตุ)</p>
+      ${tools({ search: 1, csv: "t-sc", extra: `<button class="btn sm ghost" id="t-csv">${ui("download", 16)} CSV ละเอียด</button><button class="btn sm ghost" id="t-copy">คัดลอกตาราง</button>` })}
+      <div class="scroll"><table class="tt" id="t-sc"><thead><tr>${th("เลขที่", "no", "c")}<th>รหัส</th>${th("ชื่อ-นามสกุล", "name", "stk")}${d.units.map((u) => `<th class="c">ห${thn(u.u)}</th>`).join("")}${th("กลางภาค", "mid", "c")}<th class="c">ปลายภาค</th>${th("รวม", "total", "c")}</tr></thead><tbody>
+      ${rows.map((x) => `<tr data-q="${esc(qOf(x))}"><td class="c">${esc(x.no)}</td><td>${esc(x.id)}</td><td class="stk">${stuBtn(x)}</td>${x.pts.map((p, i) => `<td class="c" title="${esc(x.note[i])}">${p === "" ? '<span class="dim">·</span>' : esc(p) + (x.note[i] && /ส่งช้า/.test(x.note[i]) ? '<sup class="t-red">*</sup>' : "")}</td>`).join("")}<td class="c">${esc(x.midPts)}</td><td class="c">${esc(x.finPts || "")}</td><td class="c"><b class="t-tot">${esc(x.total)}</b></td></tr>`).join("")}
+      </tbody><tfoot><tr><td></td><td></td><td class="stk"><b>เฉลี่ย</b></td>${d.units.map((u, i) => `<td class="c">${mean(s.map((x) => x.pts[i]))}</td>`).join("")}<td class="c">${mean(s.map((x) => x.midPts))}</td><td class="c">${mean(s.map((x) => x.finPts))}</td><td class="c"><b>${mean(s.map((x) => x.total))}</b></td></tr></tfoot></table></div>
+      <p class="small muted">รายละเอียดก่อนเรียน/ครั้งที่ ๑–๒ อยู่ใน “CSV ละเอียด” หรือแท็บ “คะแนน_${esc(d.tag)}” ของชีต</p></div>`;
+  }
+  function csv() {
+    const d = S.d,
+      rows = [["เลขที่", "รหัส", "ชื่อ-นามสกุล", "ชั้น"].concat(d.units.flatMap((u) => ["ห" + u.u + " ก่อนเรียน", "ห" + u.u + " ครั้งที่1", "ห" + u.u + " ครั้งที่2", "ห" + u.u + " คะแนน"])).concat(["กลางภาค", "ปลายภาค", "รวม"])];
+    sorted(studs(), {}).forEach((x) => rows.push([x.no, x.id, x.name, x.cls].concat(d.units.flatMap((u, i) => [x.pre[i], x.a1[i], x.a2[i], x.pts[i]])).concat([x.midPts, x.finPts || "", x.total])));
+    return rows.map((r) => r.map((v) => (/[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v)).join(",")).join("\n");
+  }
+
+  /* ---------- กิจกรรมรายวัน ---------- */
+  function lg(d) {
+    if (!S.logs) return `<div class="card"><h2>${ui("cal", 20)} กิจกรรมรายวัน</h2>${spin("กำลังโหลดกิจกรรม ๑๔ วันล่าสุด…")}</div>`;
+    const days = uniq(S.logs.map((l) => l[0])).sort().reverse();
+    if (!days.includes(S.day) && days.length) S.day = days[0];
+    const L = S.logs.filter((l) => l[0] === S.day && (!S.cls || l[4] === S.cls)), by = {};
+    L.forEach((l) => { (by[l[2]] = by[l[2]] || { name: l[3], cls: l[4], acts: [], t: l[1] }).acts.push(l); });
+    const ids = Object.keys(by).sort((a, b) => String(by[a].cls).localeCompare(String(by[b].cls), "th", { numeric: true }) || by[a].name.localeCompare(by[b].name, "th"));
+    const daySel = `<label class="t-sel">${ui("cal", 16)}<select id="t-day" aria-label="เลือกวัน">${days.map((x) => `<option value="${x}" ${x === S.day ? "selected" : ""}>${thDate(x, { wd: true })}</option>`).join("")}</select></label>`;
+    return `<div class="card"><h2>${ui("cal", 20)} กิจกรรมรายวัน <small class="muted" id="t-count"></small></h2><p class="small muted">วันไหน ใคร ห้องใด ทำกิจกรรมอะไร (ย้อนหลัง ๑๔ วัน ข้อมูลเต็มอยู่ในแท็บ “บันทึก_${esc(d.tag)}”)</p>
+      ${tools({ search: 1, csv: "t-lg", extra: daySel })}
+      <div class="t-kpis sm"><div class="tkc tk-sky"><span>เข้าร่วม</span><b>${thn(ids.length)}</b><small>คน</small></div><div class="tkc tk-green"><span>ผ่านด่าน ๑</span><b>${thn(L.filter((l) => /ผ่านด่าน ๑/.test(l[5])).length)}</b><small>ครั้ง</small></div><div class="tkc tk-pink"><span>ส่งด่านวัดผล</span><b>${thn(L.filter((l) => /ส่งด่านวัดผล/.test(l[5])).length)}</b><small>ครั้ง</small></div><div class="tkc tk-gold"><span>กิจกรรมทั้งหมด</span><b>${thn(L.length)}</b><small>รายการ</small></div></div>
+      <div class="scroll" style="margin-top:10px"><table class="tt" id="t-lg"><thead><tr><th>ห้อง</th><th class="stk">ชื่อ-นามสกุล</th><th>กิจกรรมที่ทำ</th></tr></thead><tbody>${ids
+        .map((k) => { const x = d.students.find((y) => y.nid === k) || { id: k, name: by[k].name }; return `<tr data-q="${esc((k + " " + by[k].name + " " + by[k].cls).toLowerCase())}"><td>${esc(by[k].cls)}</td><td class="stk">${stuBtn(x)}</td><td class="wrap">${uniq(by[k].acts.map((a) => a[5] + (a[6] ? " (" + a[6] + ")" : ""))).reverse().map((t) => `<span class="t-tag">${esc(t)}</span>`).join("")}</td></tr>`; })
+        .join("") || '<tr><td colspan="3" class="c dim">ไม่มีกิจกรรมในวันนี้</td></tr>'}</tbody></table></div></div>`;
+  }
+
+  /* ---------- วิเคราะห์ข้อสอบ ---------- */
+  function it(d) {
+    if (!S.items) return `<div class="card"><h2>${ui("eye", 20)} วิเคราะห์ข้อสอบ</h2>${spin("กำลังวิเคราะห์ผลสอบ…")}</div>`;
+    const us = uniq(S.items.map((x) => x.u)).sort((a, b) => a - b);
+    const list = S.items.filter((x) => !S.iu || String(x.u) === S.iu);
+    const sel = `<label class="t-sel">${ui("book", 16)}<select id="t-iu" aria-label="เลือกหน่วย"><option value="">ทุกหน่วย</option>${us.map((u) => `<option value="${u}" ${String(u) === S.iu ? "selected" : ""}>หน่วย ${thn(u)}</option>`).join("")}</select></label>`;
+    return `<div class="card"><h2>${ui("eye", 20)} ข้อที่ตอบผิดมากที่สุด</h2><p class="small muted">ใช้สอนซ่อมในคาบถัดไป · ข้อที่ผิดเกินครึ่งอาจกำกวม ควรตรวจในแท็บ “คลังข้อสอบ” ของชีต · ผลรวมทุกห้อง</p>
+      ${tools({ noCls: 1, search: 1, csv: "t-it", extra: sel })}
+      <div class="scroll"><table class="tt" id="t-it"><thead><tr><th class="c">หน่วย</th><th>โจทย์</th><th>เฉลย</th><th class="c">คนตอบ</th><th class="c">ตอบผิด</th></tr></thead><tbody>${list
+        .map((x) => { const p = Math.round((x.w / x.n) * 100); return `<tr data-q="${esc((x.id + " " + x.q).toLowerCase())}"><td class="c">${thn(x.u)}</td><td class="wrap">${esc(x.q)}<small class="muted"> · ${esc(x.id)}</small></td><td class="wrap">${esc(x.a || "")}</td><td class="c">${thn(x.n)}</td><td><div class="t-pbar ${p >= 60 ? "hi" : p >= 35 ? "mid" : ""}"><i style="width:${p}%"></i><b>${thn(p)}%</b></div></td></tr>`; })
+        .join("") || '<tr><td colspan="5" class="c dim">ยังไม่มีผลสอบ</td></tr>'}</tbody></table></div></div>`;
+  }
+
+  /* ---------- สิทธิ์พิเศษ ---------- */
+  function gr(d) {
+    const nameOf = (id) => { const x = d.students.find((s) => s.id === id || s.nid === id); return x ? x : null; };
+    const G = d.grants.filter((g) => { const x = nameOf(g[0]); return !S.cls || (x && x.cls === S.cls); });
+    return `<div class="card"><h2>${ui("key", 20)} ให้สิทธิ์พิเศษรายคน</h2><p class="small muted">เช่น ลาป่วยจึงไม่หักคะแนนส่งช้า เครื่องเสียจึงให้สอบเพิ่ม หรือเปิดด่านที่ปิดแล้วให้รายคน</p>
+      <div class="t-form"><div class="field"><label>นักเรียน (พิมพ์ชื่อหรือรหัส)</label><input id="g-id" list="g-dl" value="${esc(S.pre)}" autocomplete="off"><datalist id="g-dl">${d.students.map((x) => `<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.cls)}</option>`).join("")}</datalist><small id="g-who" class="muted"></small></div>
+      <div class="field"><label>ชุด</label><select id="g-set">${d.units.map((u) => `<option value="ห${u.u}">หน่วย ${thn(u.u)}</option>`).join("")}<option value="กลางภาค">สอบกลางภาค</option><option value="ปลายภาค">สอบปลายภาค</option></select></div>
+      <div class="field"><label>สิทธิ์</label><select id="g-type"><option>ไม่หักส่งช้า</option><option>สอบเพิ่ม 1 ครั้ง</option><option>เปิดหลังปิด</option></select></div>
+      <div class="field"><label>หมายเหตุ</label><input id="g-note" placeholder="เช่น ลาป่วย ๒–๓ พ.ย."></div></div>
+      <button class="btn" id="g-add">${ui("check", 16)} บันทึกสิทธิ์</button></div>
+      <div class="card"><h3>สิทธิ์ที่ให้แล้ว <small class="muted" id="t-count"></small></h3>${tools({ search: 1, csv: "t-gr" })}<div class="scroll"><table class="tt" id="t-gr"><thead><tr><th>รหัส</th><th class="stk">ชื่อ</th><th>ชุด</th><th>สิทธิ์</th><th>หมายเหตุ</th><th>เมื่อ</th><th class="noexp"></th></tr></thead><tbody>${G
+        .slice().reverse().map((g) => { const x = nameOf(g[0]); return `<tr data-q="${esc((g.join(" ") + " " + (x ? x.name : "")).toLowerCase())}"><td>${esc(g[0])}</td><td class="stk">${x ? stuBtn(x) : '<span class="dim">ไม่พบในทะเบียน</span>'}</td><td>${esc(g[1])}</td><td><span class="t-tag">${esc(g[2])}</span></td><td class="wrap">${esc(g[3])}</td><td>${esc(g[4])}</td><td class="noexp">${g[5] ? `<button class="ibtn sm danger" data-gdel="${g[5]}|${esc(g[0])}" title="ยกเลิกสิทธิ์" aria-label="ยกเลิกสิทธิ์">${ui("trash", 16)}</button>` : ""}</td></tr>`; })
+        .join("") || '<tr><td colspan="7" class="c dim">ยังไม่มี</td></tr>'}</tbody></table></div></div>`;
+  }
+
+  /* ---------- ทะเบียน ---------- */
+  function ro(d) {
+    const rows = sorted(studs(), { no: (x) => x.no, id: (x) => x.id, name: (x) => x.name, cls: (x) => x.cls });
+    return `<div class="card"><h2>${ui("users", 20)} ทะเบียนนักเรียน <small class="muted" id="t-count"></small></h2>${tools({ search: 1, csv: "t-ro", extra: `<button class="btn sm" id="r-add">${ui("user", 16)} เพิ่มทีละคน</button>` })}
+      <div class="scroll"><table class="tt" id="t-ro"><thead><tr>${th("เลขที่", "no", "c")}${th("รหัส", "id")}${th("ชื่อ-นามสกุล", "name", "stk")}${th("ห้อง", "cls")}<th class="noexp"></th></tr></thead><tbody>${rows
+        .map((x) => `<tr data-q="${esc(qOf(x))}"><td class="c">${esc(x.no)}</td><td>${esc(x.id)}</td><td class="stk">${stuBtn(x)}</td><td>${esc(x.cls)}</td><td class="noexp t-acts"><button class="ibtn sm" data-redit="${esc(x.id)}" title="แก้ไข" aria-label="แก้ไข ${esc(x.name)}">${ui("edit", 16)}</button><button class="ibtn sm danger" data-rdel="${esc(x.id)}" title="ลบออกจากทะเบียน" aria-label="ลบ ${esc(x.name)}">${ui("trash", 16)}</button></td></tr>`)
+        .join("") || '<tr><td colspan="5" class="c dim">ยังไม่มีนักเรียน</td></tr>'}</tbody></table></div></div>
+      <details class="card t-more"><summary>${ui("download", 18)} นำเข้าหลายคนจาก Excel/ชีต</summary><p class="small muted">วางทีละบรรทัด: เลขที่ รหัส ชื่อ-นามสกุล ห้อง (คั่นด้วยแท็บหรือจุลภาค) · รหัสเดิมจะถูกแก้ไข รหัสใหม่จะเพิ่ม</p>
+      <div class="field"><textarea id="r-paste" placeholder="1\t65001\tสามเณรตัวอย่าง ใจดี\tม.1/1"></textarea></div><button class="btn" id="r-imp">นำเข้า</button></details>`;
+  }
+  async function editStudent(x) {
+    const isNew = !x;
+    x = x || { no: "", id: "", name: "", cls: S.cls || "" };
+    let v = null;
+    const ok = await modal({
+      title: isNew ? "เพิ่มนักเรียน" : "แก้ไขข้อมูลนักเรียน", pic: "none",
+      html: `<div class="field"><label>รหัสประจำตัว</label><input id="e-id" inputmode="numeric" value="${esc(x.id)}" ${isNew ? "" : "readonly"}></div>
+        <div class="field"><label>ชื่อ-นามสกุล</label><input id="e-name" value="${esc(x.name)}"></div>
+        <div class="row" style="gap:8px"><div class="field grow"><label>เลขที่</label><input id="e-no" inputmode="numeric" value="${esc(x.no)}"></div><div class="field grow"><label>ห้อง</label><input id="e-cls" list="e-dl" value="${esc(x.cls)}"><datalist id="e-dl">${rooms().map((r) => `<option>${esc(r)}</option>`).join("")}</datalist></div></div>`,
+      buttons: [{ t: "ยกเลิก", v: false, cls: "ghost" }, { t: "บันทึก", keep: true, v: () => { v = { id: $("#e-id").value.trim(), name: $("#e-name").value.trim(), no: $("#e-no").value.trim(), cls: $("#e-cls").value.trim() }; if (!v.id || !v.name) { toast("กรอกรหัสและชื่อ"); return undefined; } return true; } }],
+    });
+    if (ok && v && (await act("roster", { list: [v] }, isNew ? "เพิ่มนักเรียนแล้ว" : "แก้ไขแล้ว"))) load(true).then(render);
+  }
+
+  /* ---------- ข้อมูลรายคน ---------- */
+  async function openStudent(id) {
+    const d = S.d, x = d.students.find((s) => s.id === id || s.nid === id);
+    if (!x) return;
+    const U = d.units.map((u, i) => ({ u, i })).filter((o) => o.u.status !== "locked" || chaseLvl(x, o.i));
+    const html = `<div class="sd-head"><b>${esc(x.name)}</b><span>รหัส ${esc(x.id)} · ห้อง ${esc(x.cls)} · เลขที่ ${esc(x.no)}</span></div>
+      <div class="sd-units">${U.map(({ u, i }) => { const v = chaseLvl(x, i); return `<div class="sd-u lv${v}"><b>ชั้น ${thn(u.u)}</b><span>${LV_TIP[v]}</span><small>${x.pts[i] !== "" && x.pts[i] != null ? "คะแนน " + esc(x.pts[i]) : "&nbsp;"}</small></div>`; }).join("") || '<p class="small muted">ยังไม่มีชั้นที่เปิด</p>'}</div>
+      <div class="sd-sum"><span>กลางภาค <b>${esc(x.midPts || "–")}</b></span><span>ปลายภาค <b>${esc(x.finPts || "–")}</b></span><span>รวม <b>${esc(x.total || "–")}</b></span></div>
+      <div id="sd-more">${spin("กำลังโหลดผลสอบและกิจกรรม…")}</div>`;
+    const p = modal({ title: "ข้อมูลรายคน", pic: "none", cls: "m-stu", html, buttons: [{ t: "ให้สิทธิ์พิเศษ", v: "grant", cls: "ghost" }, { t: "ปิด", v: true }] });
+    rpcRetry("teacherData", [S.code, "student", { id: x.id }], 2)
+      .then((r) => { const box = $("#sd-more"); if (!box) return; box.innerHTML = r && r.ok && r.tests ? studentMore(r) : '<p class="small muted">ดูผลสอบรายข้อได้หลังอัปเดต Code.gs รุ่นใหม่</p>'; })
+      .catch(() => { const box = $("#sd-more"); if (box) box.innerHTML = '<p class="warn">โหลดไม่สำเร็จ</p>'; });
+    if ((await p) === "grant") { S.pre = x.id; setTab("gr"); }
+  }
+  function studentMore(r) {
+    const tests = r.tests.slice().reverse();
+    return `<h4>${ui("star", 16)} ผลสอบ (${thn(tests.length)} ครั้ง)</h4>${tests.length ? `<div class="sd-tests">${tests
+      .map((t) => `<details class="sd-t"><summary><b>${setName(t.set)}</b> ครั้งที่ ${thn(t.att)} · ถูก ${thn(t.ok)}/${thn(t.n)}${t.pts !== "" ? " · " + esc(t.pts) + " คะแนน" : ""}${/1|true|ใช่/i.test(t.late) ? ' <span class="t-tag red">ส่งช้า</span>' : ""}<small>${thDate(t.day, { noy: true })}</small></summary>${t.wrong.length ? `<ol>${t.wrong.map((w) => `<li>${esc(w[1] || w[0])}</li>`).join("")}</ol>` : '<p class="okbox">ถูกทุกข้อ</p>'}</details>`)
+      .join("")}</div>` : '<p class="small muted">ยังไม่มีผลสอบ</p>'}
+      ${r.grants.length ? `<h4>${ui("key", 16)} สิทธิ์พิเศษ</h4><ul class="sd-list">${r.grants.map((g) => `<li>${esc(g[1])} · ${esc(g[2])}${g[3] ? " · " + esc(g[3]) : ""} <small class="muted">${esc(g[4])}</small></li>`).join("")}</ul>` : ""}
+      <h4>${ui("cal", 16)} กิจกรรมล่าสุด (๑๔ วัน)</h4>${r.logs.length ? `<ul class="sd-list">${r.logs.slice(0, 20).map((l) => `<li><small class="muted">${thDate(l[0], { noy: true })} ${esc(String(l[1]).slice(0, 5))}</small> ${esc(l[5])}${l[6] ? " (" + esc(l[6]) + ")" : ""}</li>`).join("")}</ul>` : '<p class="small muted">ไม่มีกิจกรรมใน ๑๔ วันล่าสุด</p>'}`;
+  }
+
+  /* ---------- ตั้งค่า ---------- */
+  function st(d) {
+    const f = (k, v, h, type) =>
+      `<div class="field"><label>${esc(k)}${h ? " — " + esc(h) : ""}</label><input data-cfg="${esc(k)}" value="${esc(v)}" ${type ? 'type="' + type + '"' : ""}></div>`;
+    return (
+      `<div class="card"><h2>${ui("gear", 20)} ตั้งค่าที่ใช้บ่อย</h2>
+      <div class="t-form">${f("รหัสห้องสอบกลางภาค", d.room, "ประกาศหน้าห้องวันสอบ")}${f("วันเปิดสอบกลางภาค", d.mid.open, "ปปปป-ดด-วว")}${f("วันปิดสอบกลางภาค", d.mid.close, "ปปปป-ดด-วว")}
+      ${f("วันเปิดหน่วยที่ 1", d.units[0] && d.units[0].open, "หน่วยถัดไปเปิดทุก ๗ วัน")}${f("ตัวคูณคะแนนส่งช้า", d.cfg.lateMult)}${f("ผู้ลงนาม", d.cfg.signer)}${f("ตำแหน่งผู้ลงนาม", d.cfg.signerRole)}${f("ชื่อโรงเรียน", d.cfg.school)}
+      ${f("ปีการศึกษา", d.cfg.year, "ขึ้นปีใหม่: ระบบสร้างแท็บผลปีใหม่ให้เอง")}${f("ภาคเรียน", d.cfg.term)}</div>
+      <button class="btn" id="s-save">บันทึกการตั้งค่า</button><p class="small muted">ค่าอื่น ๆ (จำนวนข้อ เวลา เกณฑ์ผ่าน) แก้ได้ในแท็บ “ตั้งค่า” ของชีต · เนื้อหา ข้อสอบ ตารางแจก แก้ในแท็บของชีตได้ทันที (ไม่ต้องแก้โค้ด)</p></div>
+      <div class="t-2col"><div class="card"><h3>${ui("play", 18)} ทดลองเล่นแบบนักเรียน</h3><p class="small muted">เปิดทุกชั้น ไม่บันทึกลงชีต ใช้ตรวจเนื้อหาก่อนเปิดให้นักเรียน</p><button class="btn blue" id="s-pv">${ui("play", 16)} ทดลองเล่น</button></div>
+      <div class="card"><h3>${ui("medal", 18)} ค้นเลขที่ใบเกียรติบัตร</h3><div class="field"><input id="s-cno" placeholder="เช่น บ21202-2569-ห03-65001"></div><div id="s-cres" class="small"></div></div></div>
+      <div class="card"><h3>${ui("gear", 18)} ระบบ</h3><div class="row wrapf"><button class="btn sm ghost" id="s-setup">ติดตั้ง/ซ่อมแท็บ</button><button class="btn sm ghost" id="s-ref">ล้างแคชเนื้อหา</button><button class="btn sm ghost" id="s-code">เปลี่ยนรหัสครู</button></div><div id="s-rep" class="small muted"></div></div>` +
+      v5TeacherSettings(d)
+    );
+  }
+
   const BIND = {
     ov() {
-      $("#t-chase").onclick = () => chaseWork(S.d, S.cls);
-      $$("[data-clr]").forEach(
-        (b) =>
-          (b.onclick = async () => {
-            const [id, set] = b.dataset.clr.split("|");
-            const y = await modal({
-              title: "ล้างการสอบที่ค้าง",
-              html: `<p>ล้างการสอบของรหัส ${esc(id)} ให้เริ่มใหม่?</p>`,
-              buttons: [
-                { t: "ยกเลิก", v: false, cls: "ghost" },
-                {
-                  t: "ล้าง",
-                  v: true,
-                },
-              ],
-            });
-            if (y && (await act("clearSession", { id: id, set: set }))) load();
-          }),
-      );
+      const c = $("#t-chase");
+      if (c) c.onclick = () => chaseWork(S.d, S.cls);
+      $$("[data-clr]").forEach((b) => (b.onclick = async (e) => {
+        e.stopPropagation();
+        const [id, set] = b.dataset.clr.split("|");
+        const y = await modal({ title: "ล้างการสอบที่ค้าง", html: `<p>ล้างการสอบของรหัส ${esc(id)} ให้เริ่มใหม่?</p>`, buttons: [{ t: "ยกเลิก", v: false, cls: "ghost" }, { t: "ล้าง", v: true }] });
+        if (y && (await act("clearSession", { id, set }))) load(true);
+      }));
+      $$(".tc[data-day]").forEach((b) => (b.onclick = () => { S.day = b.dataset.day; setTab("lg"); }));
     },
     sc() {
-      $("#t-csv").onclick = () => {
-        const data = "\ufeff" + csv();
-        try {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([data], { type: "text/csv" }));
-          a.download = `คะแนนเกมบาลี_${S.d.tag}${S.cls ? "_" + S.cls : ""}.csv`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        } catch (e) {
-          toast("ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน");
-        }
-      };
+      $("#t-csv").onclick = () => download(`คะแนนเกมบาลี_${S.d.tag}${S.cls ? "_" + S.cls : ""}.csv`, csv());
       $("#t-copy").onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(csv().replace(/,/g, "\t"));
-          toast("คัดลอกแล้ว วางในชีตได้เลย");
-        } catch (e) {
-          toast("คัดลอกไม่ได้ในเบราว์เซอร์นี้");
-        }
+        try { await navigator.clipboard.writeText(csv().replace(/,/g, "\t")); toast("คัดลอกแล้ว วางในชีตได้เลย"); } catch (e) { toast("คัดลอกไม่ได้ในเบราว์เซอร์นี้"); }
       };
     },
     lg() {
       const s = $("#t-day");
-      if (s)
-        s.onchange = () => {
-          S.day = s.value;
-          render();
-        };
+      if (s) s.onchange = () => { S.day = s.value; render(); };
+    },
+    it() {
+      const s = $("#t-iu");
+      if (s) s.onchange = () => { S.iu = s.value; render(); };
     },
     gr() {
+      const who = () => { const v = $("#g-id").value.trim(), x = S.d.students.find((s) => s.id === v || s.nid === v); $("#g-who").textContent = x ? `${x.name} · ห้อง ${x.cls}` : v ? "ไม่พบรหัสนี้ในทะเบียน" : ""; };
+      $("#g-id").oninput = who; who();
       $("#g-add").onclick = async () => {
-        const p = {
-          id: $("#g-id").value.trim(),
-          set: $("#g-set").value,
-          type: $("#g-type").value,
-          note: $("#g-note").value.trim(),
-        };
+        const p = { id: $("#g-id").value.trim(), set: $("#g-set").value, type: $("#g-type").value, note: $("#g-note").value.trim() };
         if (!p.id) return toast("กรอกรหัสนักเรียน");
-        if (await act("grant", p, "ให้สิทธิ์แล้ว")) load();
+        if (await act("grant", p, "ให้สิทธิ์แล้ว")) { S.pre = ""; load(true).then(render); }
       };
+      $$("[data-gdel]").forEach((b) => (b.onclick = async () => {
+        const [row, id] = b.dataset.gdel.split("|");
+        const y = await modal({ title: "ยกเลิกสิทธิ์พิเศษ?", html: `<p>ยกเลิกสิทธิ์ของรหัส ${esc(id)}<br><small class="muted">ลบเฉพาะแถวนี้ในแท็บ “สิทธิ์พิเศษ” ของชีต</small></p>`, buttons: [{ t: "ไม่ยกเลิก", v: false, cls: "ghost" }, { t: "ยกเลิกสิทธิ์", v: true }] });
+        if (y && (await act("grantDel", { row: +row, id }, "ยกเลิกสิทธิ์แล้ว"))) load(true).then(render);
+      }));
     },
     ro() {
+      $("#r-add").onclick = () => editStudent(null);
+      $$("[data-redit]").forEach((b) => (b.onclick = () => editStudent(S.d.students.find((s) => s.id === b.dataset.redit))));
+      $$("[data-rdel]").forEach((b) => (b.onclick = async () => {
+        const x = S.d.students.find((s) => s.id === b.dataset.rdel);
+        if (!x) return;
+        const y = await modal({ title: "ลบออกจากทะเบียน?", html: `<p><b>${esc(x.name)}</b> (${esc(x.id)}) จะเข้าเกมไม่ได้อีก<br><small class="muted">คะแนนและผลที่ทำไว้ยังอยู่ในชีต ถ้าเพิ่มรหัสเดิมกลับมา ข้อมูลจะกลับมาครบ</small></p>`, buttons: [{ t: "ยกเลิก", v: false, cls: "ghost" }, { t: "ลบ", v: true }] });
+        if (y && (await act("rosterDel", { id: x.id }, "ลบออกจากทะเบียนแล้ว"))) load(true).then(render);
+      }));
       $("#r-imp").onclick = async () => {
-        const list = $("#r-paste")
-          .value.split("\n")
-          .map((l) => l.split(/\t|,/).map((s) => s.trim()))
-          .filter((c) => c.length >= 3)
+        const list = $("#r-paste").value.split("\n").map((l) => l.split(/\t|,/).map((s) => s.trim())).filter((c) => c.length >= 3)
           .map((c) => (c.length >= 4 ? { no: c[0], id: c[1], name: c[2], cls: c[3] } : { no: "", id: c[0], name: c[1], cls: c[2] }));
         if (!list.length) return toast("ไม่พบข้อมูลที่จะนำเข้า");
-        const r = await act("roster", { list: list });
-        if (r) {
-          toast(`เพิ่ม ${r.added} \xb7 แก้ ${r.updated} \xb7 ข้าม ${r.skipped}`);
-          load();
-        }
+        const r = await act("roster", { list });
+        if (r) { toast(`เพิ่ม ${r.added} · แก้ ${r.updated} · ข้าม ${r.skipped}`); load(true).then(render); }
       };
     },
     st() {
-      v5BindTeacher(S.code, load);
+      v5BindTeacher(S.code, () => load(true));
       $("#s-save").onclick = async () => {
         let n = 0;
-        for (const el of $$("[data-cfg]")) {
-          if (await act("cfg", { key: el.dataset.cfg, value: el.value.trim() }, " ")) n++;
-        }
+        for (const el of $$("[data-cfg]")) if (await act("cfg", { key: el.dataset.cfg, value: el.value.trim() }, " ")) n++;
         toast("บันทึก " + n + " รายการ");
-        load();
+        load(true).then(render);
       };
       $("#s-pv").onclick = async () => {
         const r = await rpcRetry("login", ["#" + S.code], 2);
-        if (r && r.ok) {
-          $("#topbar").classList.remove("hidden");
-          await enterAs("#" + S.code, r);
-        }
+        if (r && r.ok) { $("#topbar").classList.remove("hidden"); await enterAs("#" + S.code, r); }
       };
       $("#s-cno").oninput = () => {
-        const q = $("#s-cno").value.trim();
-        const hit = q.length > 5 ? S.d.certs.filter((c) => c[0].includes(q)) : [];
-        $("#s-cres").innerHTML =
-          hit
-            .map(
-              (c) =>
-                `<div class="okbox">${esc(c[0])} \xb7 ${esc(c[2])} (${esc(c[3])}) \xb7 หน่วย ${esc(c[4])} \xb7 ระดับ${esc(c[5])} ${esc(c[6])} \xb7 ออกเมื่อ ${esc(c[7])}</div>`,
-            )
-            .join("") || (q.length > 5 ? '<div class="warn">ไม่พบเลขที่นี้</div>' : "");
+        const q = $("#s-cno").value.trim(), hit = q.length > 5 ? S.d.certs.filter((c) => c[0].includes(q)) : [];
+        $("#s-cres").innerHTML = hit.map((c) => `<div class="okbox">${esc(c[0])} · ${esc(c[2])} (${esc(c[3])}) · หน่วย ${esc(c[4])} · ระดับ${esc(c[5])} ${esc(c[6])} · ออกเมื่อ ${esc(c[7])}</div>`).join("") || (q.length > 5 ? '<div class="warn">ไม่พบเลขที่นี้</div>' : "");
       };
-      $("#s-setup").onclick = async () => {
-        const r = await act("setup", {}, "ตรวจแท็บเรียบร้อย");
-        if (r) $("#s-rep").textContent = (r.report || []).join(" \xb7 ") || "ครบทุกแท็บแล้ว";
-      };
+      $("#s-setup").onclick = async () => { const r = await act("setup", {}, "ตรวจแท็บเรียบร้อย"); if (r) $("#s-rep").textContent = (r.report || []).join(" · ") || "ครบทุกแท็บแล้ว"; };
       $("#s-ref").onclick = () => act("refresh", {}, "ล้างแคชแล้ว ข้อมูลจากชีตจะแสดงทันที");
       $("#s-code").onclick = async () => {
         let v = "";
-        const ok = await modal({
-          title: "เปลี่ยนรหัสครู",
-          html: '<div class="field"><label>รหัสใหม่ (อย่างน้อย ๔ ตัว)</label><input id="nc"></div>',
-          buttons: [
-            { t: "ยกเลิก", v: false, cls: "ghost" },
-            {
-              t: "บันทึก",
-              v: () => {
-                v = $("#nc").value.trim();
-                return true;
-              },
-            },
-          ],
-        });
-        if (ok && v && (await act("code", { newCode: v }, "เปลี่ยนรหัสครูแล้ว"))) S.code = v;
+        const ok = await modal({ title: "เปลี่ยนรหัสครู", html: '<div class="field"><label>รหัสใหม่ (อย่างน้อย ๔ ตัว)</label><input id="nc"></div>', buttons: [{ t: "ยกเลิก", v: false, cls: "ghost" }, { t: "บันทึก", v: () => { v = $("#nc").value.trim(); return true; } }] });
+        if (ok && v && (await act("code", { newCode: v }, "เปลี่ยนรหัสครูแล้ว"))) { store(ckey(), null); S.code = v; }
       };
     },
   };
-  return { enter: enter, load: load };
+  return { enter, load };
 })();
 
 /* ---------- แผงครู: ลายเซ็น สอบปลายภาค ลิงก์หน้าเกม ---------- */
@@ -4567,7 +4779,7 @@ function chaseTarget(d, cls) {
   const open = d.units.map((u, i) => ({ u, i })).filter((x) => x.u.status === "open" || x.u.status === "late");
   if (!open.length) return null;
   const rows = d.students.filter((s) => !cls || s.cls === cls)
-    .map((s) => { const lv = open.map((x) => chaseLvl(s, x.i)); return { no: s.no, name: s.name, cls: s.cls, lv, todo: open.map((x, k) => ({ u: x.u.u, lv: lv[k], late: x.u.status === "late" })).filter((t) => t.lv < 3) }; })
+    .map((s) => { const lv = open.map((x) => chaseLvl(s, x.i)); return { no: s.no, id: s.id, name: s.name, cls: s.cls, lv, todo: open.map((x, k) => ({ u: x.u.u, lv: lv[k], late: x.u.status === "late" })).filter((t) => t.lv < 3) }; })
     .sort((a, b) => String(a.cls).localeCompare(String(b.cls), "th", { numeric: true }) || byNo(a, b));
   const list = rows.filter((s) => s.todo.length);
   return { open: open.map((x) => x.u), rows, list, tasks: list.reduce((n, s) => n + s.todo.length, 0), total: rows.length };
