@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&amp;family=Sarabun:wght@400;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="preload" as="image" href="img/hero.webp?v=202612021434">
+<link rel="preload" as="image" href="img/hero.webp?v=202612021631">
 <style>/* หอไตรนามศัพท์ รุ่น 6 — ระบบหน้าตาชุดเดียวทั้งเกม
  * สี: ฟ้า (หลัก) · ชมพู (ปุ่มเล่น) · เหลือง (ดาว รางวัล)  ตัวอักษร: Mitr หัวข้อ · Sarabun เนื้อหา
  * ทุกหน้าของนักเรียนกว้างไม่เกิน 560px อยู่กลางจอ (มือถือเต็มจอ คอมพิวเตอร์ไม่กางเกิน) */
@@ -189,6 +189,11 @@ body.on-login{background:var(--lg-base)}
 .cd .cd-sign{fill:#9E3A12}
 .cd .cd-stair{fill:#E6EAF0}
 .cd .cd-ground{fill:var(--lg-tree);opacity:.55}
+.cd .cd-trunk{fill:#7A5A3A}
+.cd .cd-leaf0{fill:color-mix(in srgb,var(--lg-tree) 80%,#000)}
+.cd .cd-leaf1{fill:var(--lg-tree)}
+.cd .cd-leaf2{fill:color-mix(in srgb,var(--lg-tree) 60%,#fff);opacity:.7}
+:root[data-tod=eve] .cd .cd-trunk{fill:#3E2E22}
 .cd .cd-spark path{fill:#FFF6C8;opacity:0;animation:cdSpark 3.2s var(--d) ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes cdSpark{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
 :root[data-tod=eve] .cd .cd-door{fill:#FFC85A}
@@ -731,6 +736,14 @@ details.last[open] summary{margin-bottom:4px}
 .grid-t th{background:color-mix(in srgb,var(--gc) 14%,#fff);font-family:var(--fh);font-weight:500}
 .grid-t td.v{font-weight:600;color:var(--ink2);text-align:left;white-space:nowrap}
 .grid-t td.dim{color:#B8C2CE}
+/* เส้นแบ่งคอลัมน์ + แถวสลับสี ให้อ่านเป็นตารางชัดเจน (ตู้คัมภีร์ · ตีระฆัง · ตารางแจก) */
+.grid-t{width:100%;table-layout:fixed}
+.grid-t th+th,.grid-t td+td{border-left:1px solid var(--line)}
+.grid-t tr:nth-child(odd) td{background:color-mix(in srgb,var(--gc) 4%,#fff)}
+.grid-t th:first-child{width:30%}
+.grid-t td.v{text-align:center;background:color-mix(in srgb,var(--gc) 9%,#fff)!important}
+.grid-t td{padding:6px 4px;line-height:1.35;word-break:keep-all}
+.grid-t .gb{min-width:0;width:100%}
 .gb{min-width:86px;min-height:36px;padding:4px 10px;border-radius:10px;border:2px dashed color-mix(in srgb,var(--gc) 45%,#fff);background:color-mix(in srgb,var(--gold-l) 60%,#fff);color:var(--gold-d);font:700 17px/1.2 var(--fb)}
 .gb.act{border-style:solid;border-color:var(--gc);background:color-mix(in srgb,var(--gc) 12%,#fff);color:var(--gc);animation:holeGlow 1.6s ease-in-out infinite}
 .gb.ok{border:2px solid var(--green);background:var(--green-l);color:#1E6B45;animation:okPop .4s ease}
@@ -813,7 +826,7 @@ const API_URL = (() => {
   } catch (e) { }
   return API_DEFAULT;
 })();
-const VER = '202612021434';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
+const VER = '202612021631';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
 const CFG = { rpcTimeout: 30000, testTick: 1000 };
 
 /* แจ้งเมื่อสคริปต์พังระหว่างเปิด (นักเรียนแคปหน้าจอส่งครูได้) */
@@ -1154,12 +1167,12 @@ const GAME_INFO = {
   sort: { name: 'กวาดลานวัด', how: 'ส่งใบลานลงตะกร้าให้ถูกกลุ่ม', ic: 'leaf' },
   match: { name: 'จับคู่ศัพท์', how: 'แตะคำบาลี แล้วแตะคำแปลที่คู่กัน', ic: 'link' },
   pair: { name: 'เทียบลิงค์', how: 'เติมรูปศัพท์ต่างลิงค์ที่หายไปในตาราง', ic: 'layers' },
-  bell: { name: 'ตีระฆังวิภัตติ', how: 'เติมชื่อวิภัตติให้ตรงกับรูปศัพท์ในตาราง', ic: 'bell' },
-  table: { name: 'ตู้คัมภีร์', how: 'เติมช่องที่หายไปในตารางแจก', ic: 'grid' },
+  bell: { name: 'ตีระฆังวิภัตติ', how: 'เลือกรูปศัพท์ใส่ตารางแจกฝ่ายเดียว เรียงปฐมาถึงอาลปนะ ระวังบัตรลวง', ic: 'bell' },
+  table: { name: 'ตู้คัมภีร์', how: 'ใบลาน ๔ ช่องหายไป นำบัตรรูปศัพท์ใส่ให้ถูกช่อง', ic: 'grid' },
   order: { name: 'จุดเทียนเรียงแถว', how: 'แปลมคธเป็นไทย แตะบัตรคำแปลเรียงลงเทียนทีละเล่ม', ic: 'candle' },
   build: { name: 'เรียงคำแปล', how: 'เรียงบัตรคำเป็นคำแปลโดยพยัญชนะ', ic: 'text' },
   vocab: { name: 'คลังศัพท์', how: 'เลือกคำแปลให้ตรงกับคำบาลี', ic: 'book' },
-  mem: { name: 'หอความจำ', how: 'จำชุดคำพร้อมความหมายครู่เดียว แล้วตอบจากความจำ', ic: 'brain' },
+  mem: { name: 'หอความจำ', how: 'จำรูปศัพท์พร้อมคำแปลครู่เดียว แล้วตอบสลับบาลี ↔ คำแปล', ic: 'brain' },
   grid: { name: 'ตารางแจกศัพท์', how: 'เติมรูปศัพท์ลงช่องว่างในตารางแจกให้ครบ', ic: 'grid' },
   exam: { name: 'ทดสอบความรู้', how: 'ยากถึงยากมาก รวมเนื้อหาที่เรียนมาแล้ว', ic: 'flag' },
   ai: { name: 'จับผิดเอไอ', how: 'เอไอตอบมา ตรวจว่าถูกหรือผิด', ic: 'robot' },
@@ -1565,40 +1578,89 @@ function genOrderSent(u, n) {
     });
   return out.length < n && declTables(u).length ? out.concat(genOrder(u, n - out.length)) : out;
 }
-/** ตีระฆังวิภัตติ (แบบตาราง): ตารางแจกที่สลับแถว ซ่อนชื่อวิภัตติไว้ ๓–๔ แถว ให้นำบัตรชื่อวิภัตติมาเติมให้ตรงกับรูปศัพท์ */
+/** ตีระฆังวิภัตติ (แบบตาราง): ตารางแจกฝ่ายเดียว (เอกวจนะ หรือ พหุวจนะ) เรียงวิภัตติตามปกติ ปฐมา → อาลปนะ
+ *  ซ่อนรูปศัพท์ ๓–๔ ช่อง ให้เลือกบัตรรูปศัพท์มาเติม · บัตรลวง ๒ ใบเป็นรูปของอีกวจนะหนึ่ง (ฝึกแยกเอกวจนะ/พหุวจนะ) */
 function genBellGrid(u, n) {
-  const T = shuffle(gridTables(u).filter((t) => t.rows.some((r) => VIB.includes(r[0])))),
+  const T = shuffle(declTables(u)),
     out = [];
   if (!T.length) return genBell(u, n);
   let need = n,
     g = 0;
-  while (need > 0 && g++ < 24) {
+  while (need > 0 && g++ < 30) {
     const t = T[(g - 1) % T.length],
-      cols = t.heads.length,
-      rows = shuffle(t.rows.filter((r) => VIB.includes(r[0]) && r.slice(1, cols + 1).some((x) => x)));
-    const sig = (r) => r.slice(1, cols + 1).join("|");
-    const okRows = rows.map((r, i) => ({ r, i })).filter(({ r }) => rows.filter((x) => sig(x) === sig(r)).length === 1);
-    const k = Math.min(need, 4),
-      pickR = shuffle(okRows).slice(0, k);
-    if (pickR.length < 2) continue;
-    const blanks = pickR.map(({ r, i }) => ({ r: i, j: 0, s: r[0], lab: (r[1] || r[2] || "").split(/\s+/)[0] }));
-    const decoy = shuffle(VIB.filter((v) => !blanks.some((b) => b.s === v))).slice(0, 2);
+      js = [0, 1].filter((j) => t.rows.filter((r) => r[j + 1]).length >= 4),
+      j = pick(js);
+    if (j === undefined) continue;
+    const rows = t.rows.filter((r) => VIB.includes(r[0]) && r[j + 1]);
+    const cells = rows.map((r, i) => ({ r: i, j: 0, s: r[j + 1], vi: VIB.indexOf(r[0]) }));
+    // ช่องที่ซ่อนต้องมีรูปศัพท์ไม่ซ้ำช่องอื่นทั้งช่อง (คำตอบไม่โผล่ในตาราง และบัตรแต่ละใบลงได้ช่องเดียว)
+    const once = cells.filter((c) => !cells.some((x) => x !== c && x.s === c.s));
+    const blanks = shuffle(once).slice(0, Math.min(need >= 3 ? 4 : 3, once.length));
+    if (blanks.length < 3) continue;
+    const shown = new Set(cells.map((c) => c.s));
+    // บัตรลวง: รูปของอีกวจนะหนึ่ง (แถวที่ซ่อนก่อน แล้วจึงแถวอื่น) ไม่ใช้คำสะกดผิดถ้าเลี่ยงได้
+    const other = (rs) => rs.map((r) => r[2 - j]).filter((s) => s && !shown.has(s));
+    let decoy = uniq(shuffle(other(t.rows.filter((r) => blanks.some((b) => VIB[b.vi] === r[0])))).concat(shuffle(other(t.rows))));
+    if (decoy.length < 2) decoy = decoy.concat(blanks.flatMap((b) => misspell(b.s.split(/\s+/)[0])).filter((s) => !shown.has(s)));
+    decoy = uniq(decoy).slice(0, 2);
     out.push({
       t: "grid",
       u,
       kind: "ตีระฆังวิภัตติ",
-      noV: true,
-      key: "gb:" + u + ":" + t.word + ":" + blanks.map((b) => b.s).join(""),
+      key: "gb:" + u + ":" + t.word + ":" + j + ":" + blanks.map((b) => b.vi).join(""),
       word: t.word,
       th: t.th,
-      sub: t.sub,
-      prompt: `ตีระฆังวิภัตติ: เติมชื่อ<b>วิภัตติ</b>ให้ตรงกับรูปศัพท์ของ <span class="pali">${esc(t.word)}</span>${t.th ? " (" + esc(t.th) + ")" : ""} (แถวสลับที่กัน)`,
-      hint: "ดูท้ายศัพท์ทั้งเอกวจนะและพหุวจนะ แล้วนึกตารางแจกเรียงจากปฐมาถึงอาลปนะ",
-      heads: ["วิภัตติ"].concat(t.heads),
-      rows: rows.map((r) => [""].concat([r[0]], r.slice(1, cols + 1))),
+      sub: t.base ? `${t.kar} การันต์ใน${t.linga}` : `แจกอย่าง ${t.pat} \xb7 ${t.kar} การันต์ใน${t.linga}`,
+      prompt: `ตีระฆังวิภัตติ: เลือกรูปศัพท์ <b>${NUM[j]}</b> ของ <span class="pali">${esc(t.word)}</span>${t.th ? " (" + esc(t.th) + ")" : ""} มาเติมให้ตรงวิภัตติ`,
+      hint: "ท่องตารางแจกจากปฐมาลงไปทีละแถว ระวังบัตรลวงที่เป็นรูปของอีกวจนะหนึ่ง",
+      heads: [NUM[j]],
+      rows: rows.map((r) => [r[0], r[j + 1]]),
       blanks: blanks.sort((a, b) => a.r - b.r),
       chips: shuffle(blanks.map((b) => b.s).concat(decoy)),
-      keys: blanks.map((b) => (t.decl ? `t:${u}:${t.word}:${VIB.indexOf(b.s)}:0` : "")),
+      keys: blanks.map((b) => `t:${u}:${t.word}:${b.vi}:${j}`),
+    });
+    need -= blanks.length;
+  }
+  return out;
+}
+/** ตู้คัมภีร์ (แบบตาราง): ตารางแจกครบทั้งเอกวจนะและพหุวจนะ เรียงวิภัตติตามปกติ ซ่อน ๔ ช่อง
+ *  บัตรตัวเลือก ๔ ใบ คือรูปศัพท์ของ ๔ ช่องนั้นพอดี ให้นำไปใส่ให้ถูกช่อง */
+function genTableGrid(u, n) {
+  const T = shuffle(declTables(u)),
+    out = [];
+  if (!T.length) return [];
+  let need = n,
+    g = 0;
+  while (need > 0 && g++ < 30) {
+    const t = T[(g - 1) % T.length],
+      cols = [0, 1].filter((j) => t.rows.some((r) => r[j + 1])),
+      rows = t.rows.filter((r) => VIB.includes(r[0]));
+    const cells = [];
+    rows.forEach((r, i) => cols.forEach((j, cj) => r[j + 1] && cells.push({ r: i, j: cj, s: r[j + 1], vi: VIB.indexOf(r[0]), jj: j })));
+    // ช่องที่ซ่อนต้องมีรูปศัพท์ไม่ซ้ำช่องอื่นทั้งช่อง (คำตอบไม่โผล่ในตาราง และบัตรแต่ละใบลงได้ช่องเดียว)
+    const once = cells.filter((c) => !cells.some((x) => x !== c && x.s === c.s));
+    const k = need >= 3 ? 4 : 3,
+      blanks = [];
+    // กระจายช่องที่ซ่อนไปหลายแถว (แถวละไม่เกิน ๑ ช่อง)
+    shuffle(once).forEach((c) => {
+      if (blanks.length < k && !blanks.some((b) => b.r === c.r)) blanks.push(c);
+    });
+    if (blanks.length < 3) continue;
+    out.push({
+      t: "grid",
+      u,
+      kind: "ตู้คัมภีร์",
+      key: "gt:" + u + ":" + t.word + ":" + blanks.map((b) => b.vi + "" + b.jj).join(""),
+      word: t.word,
+      th: t.th,
+      sub: t.base ? `${t.kar} การันต์ใน${t.linga}` : `แจกอย่าง ${t.pat} \xb7 ${t.kar} การันต์ใน${t.linga}`,
+      prompt: `ตู้คัมภีร์: ใบลาน ${thn(blanks.length)} ช่องในตารางแจก <span class="pali">${esc(t.word)}</span>${t.th ? " (" + esc(t.th) + ")" : ""} หายไป นำบัตรรูปศัพท์ไปใส่ให้ถูกช่อง`,
+      hint: "ดูวิภัตติทางซ้ายและวจนะด้านบน แล้วนึกท้ายศัพท์ของช่องนั้น",
+      heads: cols.map((j) => NUM[j]),
+      rows: rows.map((r) => [r[0]].concat(cols.map((j) => r[j + 1] || ""))),
+      blanks: blanks.sort((a, b) => a.r - b.r || a.j - b.j),
+      chips: shuffle(blanks.map((b) => b.s)),
+      keys: blanks.map((b) => `t:${u}:${t.word}:${b.vi}:${b.jj}`),
     });
     need -= blanks.length;
   }
@@ -1890,11 +1952,11 @@ const STEP_PLAN = {
   s2: ["@0", "sort", "pair", "bell", "order", "table"],
   s3: ["mem", "vocab"],
   s4: ["match", "vocab", "pair"],
-  s5: ["grid", "@1", "table", "bell", "pair", "sort", "order", "build"],
+  s5: ["@1", "grid", "table", "bell", "pair", "sort", "order", "build"],
   t1: ["ai"],
   t2: ["@2", "bell", "pair", "sort", "order", "table"],
   t3: ["review"],
-  t4: ["@3", "build", "table", "order", "pair", "bell", "sort"],
+  t4: ["@3", "grid", "build", "table", "order", "pair", "bell", "sort"],
   s6: ["exam"],
   t6: ["exam"],
   t5: ["boss"],
@@ -1904,7 +1966,7 @@ const RAW_GEN = {
   match: (u, n) => genMatch(u, n),
   pair: (u, n) => genPairGrid(u, n),
   bell: (u, n) => genBellGrid(u, n),
-  table: (u, n) => genTable(u, n),
+  table: (u, n) => genTableGrid(u, n),
   order: (u, n) => genOrderSent(u, n),
   build: (u, n) => genBuild(u, n),
   vocab: (u, n) => genVocabMeaning(u, n),
@@ -2031,7 +2093,76 @@ function misspell(w) {
   out.delete(w);
   return [...out];
 }
+/** หอความจำ (รูปศัพท์ + คำแปล): ดูรูปศัพท์ที่แจกแล้วพร้อมคำแปล (อายตนิบาต + ความหมาย + ท.) ครู่เดียว
+ *  แล้วตอบสลับกัน: เห็นบาลี → เลือกคำแปล · เห็นคำแปล → เลือกบาลี */
+const AYA = ["อ.", "ซึ่ง", "ด้วย", "แก่", "จาก", "ของ", "ใน", "ดูก่อน"];
+function memDeclPairs(u) {
+  const out = [];
+  declTables(u).forEach((t) => {
+    const mean = String(t.th || "").replace(/\s*\(.*?\)/g, "").trim().split(/\s+/)[0];
+    if (!mean) return;
+    cellsOf(t).forEach((c) => {
+      if (c.i < 0) return;
+      const th = AYA[c.i] + mean + (c.j ? " ท." : "");
+      c.toks.forEach((w) => w && w !== "ท." && out.push({ w, th, t: t.word, key: `t:${u}:${t.word}:${c.i}:${c.j}` }));
+    });
+  });
+  return out;
+}
+function genMemDecl(u, n) {
+  const P = memDeclPairs(u);
+  if (P.length < 12) return [];
+  // รูปศัพท์หนึ่งอาจแปลได้หลายแบบ (เช่น จตุตถี = ฉัฏฐี) และคำแปลหนึ่งอาจมีหลายรูป ต้องไม่ให้ตัวเลือกถูกเกิน ๑ ข้อ
+  const thOf = new Map(),
+    wOf = new Map();
+  P.forEach((p) => {
+    (thOf.get(p.w) || thOf.set(p.w, new Set()).get(p.w)).add(p.th);
+    (wOf.get(p.th) || wOf.set(p.th, new Set()).get(p.th)).add(p.w);
+  });
+  const sec0 = APP.cfg.memSec || 4,
+    out = [],
+    used = new Set();
+  let g = 0;
+  while (out.length < n && g++ < n * 10) {
+    const k = out.length,
+      size = k < 4 ? 3 : 4,
+      toTh = k % 2 === 0;
+    const tgt = pick(P.filter((p) => !used.has(p.w + "|" + p.th) && thOf.get(p.w).size === 1 && wOf.get(p.th).size === 1));
+    if (!tgt) break;
+    // ชุดที่ให้จำ: ศัพท์เดียวกัน วิภัตติต่างกัน (แยกยาก ต้องจำจริง) ไม่ซ้ำรูปและไม่ซ้ำคำแปล
+    const set = [tgt];
+    shuffle(P.filter((p) => p.t === tgt.t && thOf.get(p.w).size === 1)).forEach((p) => {
+      if (set.length < size && !set.some((x) => x.w === p.w || x.th === p.th)) set.push(p);
+    });
+    if (set.length < size) continue;
+    const ok = toTh ? (x) => !thOf.get(tgt.w).has(x) : (x) => !wOf.get(tgt.th).has(x);
+    const pool = toTh
+      ? uniq(set.slice(1).map((p) => p.th).concat(shuffle(P.filter((p) => p.t === tgt.t).map((p) => p.th))))
+      : uniq(set.slice(1).map((p) => p.w).concat(shuffle(P.filter((p) => p.t === tgt.t).map((p) => p.w))));
+    const wrong = pool.filter((x) => x !== (toTh ? tgt.th : tgt.w) && ok(x)).slice(0, 3);
+    if (wrong.length < 3) continue;
+    used.add(tgt.w + "|" + tgt.th);
+    const S = shuffle(set);
+    out.push(
+      mcq({
+        key: tgt.key,
+        u,
+        skin: "alms",
+        prompt: toTh ? `ในชุดที่เห็น <span class="pali">${esc(tgt.w)}</span> แปลว่าอะไร` : `ในชุดที่เห็น คำใดแปลว่า “${esc(tgt.th)}”`,
+        choices: [toTh ? tgt.th : tgt.w].concat(wrong),
+        pali: !toTh,
+        explain: `<span class="pali">${esc(tgt.w)}</span> = ${esc(tgt.th)} · ชุดที่เห็น: ` + S.map((p) => `<span class="pali">${esc(p.w)}</span> (${esc(p.th)})`).join(" · "),
+        hint: "อายตนิบาตบอกวิภัตติ: อ. ซึ่ง ด้วย แก่ จาก ของ ใน ดูก่อน · พหุวจนะเติม ท.",
+        kind: "หอความจำ",
+        mem: { set: S.map((p) => ({ w: p.w, th: p.th })), sec: Math.max(3, sec0 + size - 2 - (k >= n / 2 ? 1 : 0)) },
+      }),
+    );
+  }
+  return out;
+}
 function genMem(u, n) {
+  const D = genMemDecl(u, n);
+  if (D.length >= Math.min(n, 5)) return D;
   const m = memWords(u),
     th = (w) => m.get(w).th,
     all = [...m.keys()].filter((w) => th(w)),
@@ -2477,91 +2608,85 @@ applyTod(); setInterval(applyTod, 60000);
 const ORB_AT = { morning: [62, 78, 18], late: [300, 40, 17], noon: [270, 30, 18], eve: [300, 44, 15] };
 
 /* ---------- หน้าแรก: พระวิริยะมงคลมหาเจดีย์ ศรีรัตนโกสินทร์ (วัดธรรมมงคล) · ฉากเปลี่ยนตามช่วงเวลา ---------- */
-/** ภาพเจดีย์วัดธรรมมงคล วาดด้วย SVG: ปลียอดเงิน · องค์ระฆังขาวลายเพชรทอง · ตัวอาคารสอบสีครีม แผ่นแดงลายนูนต้นโพธิ์ · ด้านข้างหน้าต่างดำ
- *  · ฐานทอง · หน้าวิหารหลังคาทองซ้อนชั้น · ศาลามุม · กำแพงขาวลายธรรมจักร ประตูส้ม "นครธรรม" */
+/** ภาพเจดีย์วัดธรรมมงคล มุมตรงด้านหน้า ซ้ายขวาเท่ากัน วาดแยกทีละชั้นจากบนลงล่าง ตามสัดส่วนองค์จริง
+ *  ๑ ปลียอดเงิน ๒ ปล้องไฉน ๓ บัลลังก์ + องค์ระฆังขาวลายเพชรทอง ๔ ฐานรองระฆัง แถบหน้าต่าง ๕ ตัวอาคารสอบสีครีม แผ่นแดงลายนูนต้นโพธิ์
+ *  ๖ ฐานทอง ๗ วิหารหลังคาทองซ้อนชั้น ศาลามุม ๘ กำแพงขาวลายธรรมจักร ประตูส้ม ๙ ต้นไม้พุ่มกลม ๒ ข้าง */
 function hotraiSVG() {
-  const o = ORB_AT[applyTod()];
-  // ช่องหน้าต่างดำด้านข้าง (ผนังสอบเข้า แถวบนแคบกว่าแถวล่าง)
-  let win = '';
-  for (let r = 0; r < 9; r++) {
-    const y = 74 + r * 10.4, t = (y - 62) / 108, x0 = 205 + (222 - 205) * t, w = 8 + 6 * t;
-    for (let c = 0; c < 2; c++) win += `<rect x="${(x0 + 3 + c * (w / 2 + 1)).toFixed(1)}" y="${y.toFixed(1)}" width="${(w / 2 - 1.5).toFixed(1)}" height="7.2" rx=".6"/>`;
-  }
-  // แถวรูปนูนในแผ่นแดง (ภิกษุ/เทวดาเรียงแถว)
+  const o = ORB_AT[applyTod()], X = 180, f = n => n.toFixed(1);
+  // สี่เหลี่ยมคางหมูกลางภาพ: บนกว้าง a ล่างกว้าง b (ครึ่งความกว้าง)
+  const trap = (y0, y1, a, b, cls, extra = '') => `<path class="${cls}" ${extra} d="M${f(X - a)} ${y0}L${f(X + a)} ${y0}L${f(X + b)} ${y1}L${f(X - b)} ${y1}Z"/>`;
+  // ๒ ปล้องไฉน: วงแหวนซ้อน เล็กลงทีละปล้อง
+  const rings = Array.from({ length: 8 }, (_, i) => { const y = 29 + i * 3.3, w = 3 + i * 1.1; return `<rect class="cd-whiteL" x="${f(X - w)}" y="${f(y)}" width="${f(w * 2)}" height="3" rx="1.5"/>`; }).join('');
+  // ๓ องค์ระฆัง: ไหล่โค้งลงมาบานออก
+  const bell = `<path fill="url(#cd-bell)" class="cd-edge" d="M${X - 10} 60 C${X - 12} 67 ${X - 21} 71 ${X - 25} 78 C${X - 27} 82 ${X - 28} 84 ${X - 28} 86 L${X + 28} 86 C${X + 28} 84 ${X + 27} 82 ${X + 25} 78 C${X + 21} 71 ${X + 12} 67 ${X + 10} 60 Z"/>`;
+  const gems = [-18, -9, 0, 9, 18].map(d => { const y = 74 + Math.abs(d) * .14; return `<path class="cd-gem" d="M${X + d} ${f(y - 3.6)}l2.2 3.6-2.2 3.6-2.2-3.6z"/>`; }).join('');
+  // ๔ ฐานรองระฆัง ๓ ชั้น + แถบหน้าต่าง
+  const bellBase = [0, 1, 2].map(i => `<rect fill="url(#cd-bell)" class="cd-edge" x="${X - 30 - i * 2.2}" y="${86 + i * 3}" width="${60 + i * 4.4}" height="3.2" rx="1.4"/>`).join('');
+  const band = `<rect class="cd-whiteL" x="${X - 36}" y="95" width="72" height="5.6"/>` +
+    `<g class="cd-win">${Array.from({ length: 9 }, (_, i) => `<rect x="${f(X - 32.5 + i * 7.6)}" y="96.3" width="4.4" height="3.2" rx=".4"/>`).join('')}</g>`;
+  // ๕ ตัวอาคารสอบ: บัวหัวเสา → ผนังครีม → แผ่นแดงลายนูน (ต้นโพธิ์ ธรรมจักร แถวรูปนูน)
   let relief = '';
-  [[104, 7], [116, 8], [128, 8], [140, 9], [152, 9]].forEach(([y, n], k) => {
-    const half = 15 + k * 2.6;
+  [[128, 6], [140, 7], [152, 7], [164, 8], [175, 8]].forEach(([y, n], k) => {
+    const half = 15 + k * 2.2;
     for (let i = 0; i < n; i++) {
-      const x = 180 - half + (i + .5) * (half * 2 / n); if (Math.abs(x - 180) < 3.2) continue;
-      relief += `<path d="M${x.toFixed(1)} ${y}c-1.6 0-2.2 1.6-2.2 3.4h4.4c0-1.8-.6-3.4-2.2-3.4zM${(x - .9).toFixed(1)} ${y - 1.4}a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0"/>`;
+      const x = X - half + (i + .5) * (half * 2 / n); if (Math.abs(x - X) < 3) continue;
+      relief += `<path d="M${f(x)} ${y}c-1.5 0-2.1 1.5-2.1 3.2h4.2c0-1.7-.6-3.2-2.1-3.2zM${f(x - .85)} ${y - 1.3}a.85.85 0 1 0 1.7 0a.85.85 0 1 0-1.7 0"/>`;
     }
   });
-  // ศาลามุม (หลังคาทองซ้อน ๒ ชั้น บนฐานขาว)
-  const sala = (x, s) => `<g transform="translate(${x} 0) scale(${s} 1)">
-      <rect class="cd-white" x="-9" y="200" width="18" height="16"/><rect class="cd-teal" x="-6" y="204" width="12" height="5"/>
-      <path class="cd-gold" d="M-15 202 L15 202 L10 194 L-10 194Z"/><path class="cd-gold2" d="M-11 196 L11 196 L0 180Z"/>
-      <path class="cd-red" d="M-5 195 L5 195 L0 187Z"/><path class="cd-trim" d="M-15 202 q-3-1-4-5 M15 202 q3-1 4-5 M0 180 q-1-5 3-6"/></g>`;
-  // ธรรมจักรบนกำแพง
-  const wheel = x => `<g class="cd-wheel" transform="translate(${x} 232)"><circle r="4.2"/><path d="M-4.2 0h8.4M0-4.2v8.4M-3 -3l6 6M3 -3l-6 6"/></g>`;
-  // ประตูส้ม "นครธรรม"
-  const gate = x => `<g transform="translate(${x} 0)"><rect class="cd-orange" x="-11" y="216" width="22" height="34"/><path class="cd-orange" d="M-12 216h24v-4h-3v2h-3v-2h-3v2h-3v-2h-3v2h-3v-2h-3v2h-3z"/>
-      <rect class="cd-door" x="-7" y="231" width="14" height="19"/><rect class="cd-sign" x="-8" y="221" width="16" height="5" rx="1"/></g>`;
+  const sideWin = s => `<g class="cd-win">${Array.from({ length: 8 }, (_, r) => { const y = 114 + r * 8.8, t = (y - 106) / 78, x = X + s * (30.5 + 5.5 * t); return `<rect x="${f(x - 2.3)}" y="${f(y)}" width="4.6" height="5.4" rx=".4"/>`; }).join('')}</g>`;
+  const tower = trap(100.6, 106, 39, 39, 'cd-cream cd-edge') + trap(106, 184, 35, 44, '', 'fill="url(#cd-tw)" stroke="rgba(120,90,40,.35)" stroke-width=".6"') +
+    trap(111, 182, 23, 29, '', 'fill="url(#cd-rd)"') + sideWin(-1) + sideWin(1) +
+    `<g class="cd-relief"><circle cx="${X}" cy="119" r="5.4"/><circle cx="${X}" cy="119" r="2.7"/>` +
+    `<path d="M${X} 124.4v56M${X} 134c-6 1.6-10 2-13 5M${X} 134c6 1.6 10 2 13 5M${X} 148c-7 1.8-12 3-16 7M${X} 148c7 1.8 12 3 16 7M${X} 162c-8 2-14 3-19 8M${X} 162c8 2 14 3 19 8"/>${relief}</g>`;
+  // ๖ ฐานทอง: บัวคว่ำ + ตัวฐาน + ช่องเล็ก
+  const base = trap(184, 188, 46, 48, 'cd-gold2') + trap(188, 218, 48, 54, '', 'fill="url(#cd-gd)" stroke="#C9861A" stroke-width=".6"') +
+    `<g class="cd-dots">${[-42, -34, 34, 42].map(d => `<rect x="${X + d - 1.5}" y="193" width="3" height="4"/>`).join('')}</g>`;
+  // ๗ วิหารหน้าเจดีย์: หลังคาทองซ้อน ๓ ชั้น หน้าบันแดง ช่อฟ้า
+  const vihara = trap(204, 213, 26, 34, 'cd-gold') + `<path class="cd-gold" d="M${X - 22} 207 L${X + 22} 207 L${X} 182Z"/>` +
+    `<path class="cd-red" d="M${X - 16} 205 L${X + 16} 205 L${X} 188Z"/><path class="cd-gold2" d="M${X - 10} 203.5 L${X + 10} 203.5 L${X} 193Z"/>` +
+    `<path class="cd-trim" d="M${X - 34} 213 q-4-1-5-6 M${X + 34} 213 q4-1 5-6 M${X - 22} 207 q-3-1-4-5 M${X + 22} 207 q3-1 4-5 M${X} 182 q-1-5 3-6"/>` +
+    `<rect class="cd-white" x="${X - 24}" y="213" width="48" height="6"/><g class="cd-col">${[-20, -12, -4, 4, 12, 20].map(d => `<rect x="${X + d - 1.1}" y="213" width="2.2" height="6"/>`).join('')}</g>` +
+    `<rect class="cd-door" x="${X - 5}" y="214.5" width="10" height="4.5"/>`;
+  // ศาลามุม (หลังคาทองซ้อน ๒ ชั้น) วางสมมาตร
+  const sala = (x, s) => `<g transform="translate(${x} 218) scale(${s}) translate(0 -218)"><rect class="cd-white" x="-9" y="202" width="18" height="16"/><rect class="cd-teal" x="-6" y="206" width="12" height="5"/>
+      <path class="cd-gold" d="M-15 204 L15 204 L10 196 L-10 196Z"/><path class="cd-gold2" d="M-11 198 L11 198 L0 183Z"/>
+      <path class="cd-red" d="M-5 197 L5 197 L0 189Z"/><path class="cd-trim" d="M-15 204 q-3-1-4-5 M15 204 q3-1 4-5 M0 183 q-1-5 3-6"/></g>`;
+  // ๘ กำแพง ธรรมจักร ประตู
+  const wheel = x => `<g class="cd-wheel" transform="translate(${x} 234)"><circle r="4.2"/><path d="M-4.2 0h8.4M0-4.2v8.4M-3 -3l6 6M3 -3l-6 6"/></g>`;
+  const gate = x => `<g transform="translate(${x} 0)"><rect class="cd-orange" x="-11" y="218" width="22" height="32"/><path class="cd-orange" d="M-12 218h24v-4h-3v2h-3v-2h-3v2h-3v-2h-3v2h-3v-2h-3v2h-3z"/>
+      <rect class="cd-door" x="-7" y="232" width="14" height="18"/><rect class="cd-sign" x="-8" y="222" width="16" height="5" rx="1"/></g>`;
+  // ๙ ต้นไม้พุ่มกลม: ลำต้น + พุ่มใบ ๓ ระดับสี (เงา · กลาง · แสง)
+  const tree = (x, s) => `<g transform="translate(${x} 250) scale(${s})"><rect class="cd-trunk" x="-2.6" y="-20" width="5.2" height="20" rx="1.4"/>
+      <circle class="cd-leaf0" cx="-11" cy="-26" r="12"/><circle class="cd-leaf0" cx="11" cy="-26" r="12"/><circle class="cd-leaf0" cx="0" cy="-38" r="14"/>
+      <circle class="cd-leaf1" cx="-8" cy="-29" r="10"/><circle class="cd-leaf1" cx="9" cy="-30" r="9.5"/><circle class="cd-leaf1" cx="0" cy="-40" r="11.5"/>
+      <circle class="cd-leaf2" cx="-4" cy="-44" r="5.5"/><circle class="cd-leaf2" cx="-11" cy="-32" r="4"/></g>`;
+  const bush = (x, s) => `<g transform="translate(${x} 250) scale(${s})"><ellipse class="cd-leaf0" cx="0" cy="-6" rx="14" ry="8"/><ellipse class="cd-leaf1" cx="-2" cy="-8" rx="10" ry="6"/><ellipse class="cd-leaf2" cx="-4" cy="-10" rx="4" ry="2.4"/></g>`;
   return `<svg class="lgx-scene cd" viewBox="0 0 360 262" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="cd-tw" x1="0" x2="1"><stop offset="0" stop-color="var(--cd-cream2)"/><stop offset=".55" stop-color="var(--cd-cream)"/><stop offset="1" stop-color="var(--cd-cream2)"/></linearGradient>
+      <linearGradient id="cd-tw" x1="0" x2="1"><stop offset="0" stop-color="var(--cd-cream2)"/><stop offset=".5" stop-color="var(--cd-cream)"/><stop offset="1" stop-color="var(--cd-cream2)"/></linearGradient>
       <linearGradient id="cd-rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cd-red1)"/><stop offset="1" stop-color="var(--cd-red2)"/></linearGradient>
-      <linearGradient id="cd-bell" x1="0" x2="1"><stop offset="0" stop-color="var(--cd-wh2)"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="var(--cd-wh2)"/></linearGradient>
-      <linearGradient id="cd-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#E9A21C"/></linearGradient>
+      <linearGradient id="cd-bell" x1="0" x2="1"><stop offset="0" stop-color="var(--cd-wh2)"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="var(--cd-wh2)"/></linearGradient>
+      <linearGradient id="cd-gd" x1="0" x2="1"><stop offset="0" stop-color="#E9A21C"/><stop offset=".5" stop-color="#FFD54A"/><stop offset="1" stop-color="#E9A21C"/></linearGradient>
     </defs>
-    <circle class="lgx-halo" cx="180" cy="70" r="80"/><circle class="lgx-moon" cx="${o[0]}" cy="${o[1]}" r="${o[2]}"/>
-    <g class="lgx-tree"><path d="M0 222c0-22 10-34 24-36 4-14 22-18 32-6 14-4 26 8 24 22 10 6 8 20 0 22z"/><path d="M276 222c-2-16 8-28 22-30 6-14 24-14 30-2 16 0 24 14 18 26 8 4 6 8 0 8z"/>
-      <path d="M28 226c-2-12 6-20 16-20 4-8 16-8 20 0 10 0 14 10 10 20z" opacity=".8"/><path d="M300 228c-2-12 6-20 16-20 4-8 16-8 20 0 10 2 14 12 8 22z" opacity=".8"/></g>
-    <!-- ปลียอด · ปล้องไฉน · องค์ระฆัง -->
-    <path class="cd-silver" d="M180 1 L182.2 12 L177.8 12Z"/>
-    <path class="cd-whiteL" d="M178 12h4l1.2 9h-6.4z"/>
-    ${[0, 1, 2, 3, 4, 5, 6].map(i => { const y = 21 + i * 3.1, w = 3.6 + i * 1.05; return `<ellipse class="cd-whiteL" cx="180" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="1.7"/>`; }).join('')}
-    <rect class="cd-whiteL" x="174" y="42" width="12" height="4"/>
-    <path fill="url(#cd-bell)" class="cd-edge" d="M173 46 C171 52 166 55 163 59 L197 59 C194 55 189 52 187 46 Z"/>
-    <path fill="url(#cd-bell)" class="cd-edge" d="M161 59 C158 61 156 62 155.5 64 L204.5 64 C204 62 202 61 199 59 Z"/>
-    ${[[163, 52.5], [172, 50], [180, 49.6], [188, 50], [197, 52.5]].map(([x, y]) => `<path class="cd-gem" d="M${x} ${y - 3.2} l2 3.2 -2 3.2 -2 -3.2z"/>`).join('')}
-    ${[0, 1, 2].map(i => `<rect fill="url(#cd-bell)" class="cd-edge" x="${153 - i * 1.6}" y="${64 + i * 2.4}" width="${54 + i * 3.2}" height="2.6" rx="1.2"/>`).join('')}
-    <rect class="cd-whiteL" x="150" y="71" width="60" height="3.4"/>
-    <g class="cd-dots">${Array.from({ length: 9 }, (_, i) => `<rect x="${153 + i * 6.2}" y="71.6" width="2.6" height="2"/>`).join('')}</g>
-    <!-- ตัวอาคารสอบ: ผนังข้างขวา (หน้าต่างดำ) + ด้านหน้า (แผ่นแดง) -->
-    <path class="cd-side" d="M205 74 L222 74 L238 170 L222 170Z"/>
-    <g class="cd-win">${win}</g>
-    <path fill="url(#cd-tw)" class="cd-edge" d="M152 74 L208 74 L224 170 L136 170Z"/>
-    <rect class="cd-cream" x="149" y="74" width="62" height="5"/>
-    <g class="cd-dots">${[156, 161, 166, 194, 199, 204].map(x => `<rect x="${x}" y="80.6" width="2.6" height="2.6"/>`).join('')}</g>
-    <path fill="url(#cd-rd)" d="M161 86 L199 86 L211 168 L149 168Z"/>
-    <g class="cd-relief">
-      <circle cx="180" cy="94" r="6.4"/><circle cx="180" cy="94" r="3.4"/><path d="M180 100.4v66M180 108c-6 2-12 2-16 6M180 108c6 2 12 2 16 6M180 124c-8 2-16 3-20 8M180 124c8 2 16 3 20 8M180 140c-9 2-18 4-22 10M180 140c9 2 18 4 22 10"/>
-      ${relief}
-    </g>
-    <!-- ฐานทอง -->
-    <path fill="url(#cd-gd)" class="cd-goldE" d="M136 170 L224 170 L230 204 L130 204Z"/>
-    <path class="cd-goldS" d="M224 170 L238 170 L244 204 L230 204Z"/>
-    <g class="cd-dots">${[142, 150, 210, 218].map(x => `<rect x="${x}" y="178" width="3" height="4"/>`).join('')}</g>
-    <!-- ศาลามุม -->
-    ${sala(98, 1)}${sala(126, .82)}${sala(234, .82)}${sala(262, 1)}
-    <!-- หน้าวิหาร: หลังคาทองซ้อนชั้น หน้าบันลายทอง -->
-    <path class="cd-gold" d="M140 206 L220 206 L208 188 L152 188Z"/>
-    <path class="cd-gold" d="M150 196 L210 196 L180 150Z"/>
-    <path class="cd-red" d="M158 193 L202 193 L180 159Z"/>
-    <path class="cd-gold2" d="M164 191 L196 191 L180 166Z"/>
-    <path class="cd-trim" d="M140 206 q-5-1-6-7 M220 206 q5-1 6-7 M150 196 q-4-1-5-6 M210 196 q4-1 5-6 M180 150 q-1-7 4-8"/>
-    <rect class="cd-white" x="152" y="206" width="56" height="10"/>
-    <g class="cd-col">${[156, 166, 176, 184, 194, 204].map(x => `<rect x="${x - 1.2}" y="206" width="2.4" height="10"/>`).join('')}</g>
-    <rect class="cd-door" x="174" y="208" width="12" height="8"/>
-    <!-- กำแพงขาว ประตูส้ม ธรรมจักร -->
-    <rect class="cd-white cd-wall" x="52" y="216" width="256" height="34"/>
-    <rect class="cd-whiteD" x="52" y="216" width="256" height="3"/>
-    ${[70, 116, 160, 200, 244, 290].map(wheel).join('')}
-    ${gate(92)}${gate(268)}
-    <rect class="cd-stair" x="164" y="216" width="32" height="34"/>
-    ${[0, 1, 2, 3, 4, 5].map(i => `<rect class="cd-whiteD" x="164" y="${220 + i * 5}" width="32" height="1.2"/>`).join('')}
+    <circle class="lgx-halo" cx="${X}" cy="76" r="86"/><circle class="lgx-moon" cx="${o[0]}" cy="${o[1]}" r="${o[2]}"/>
+    <!-- ๑ ปลียอด -->
+    <path class="cd-silver" d="M${X} 2 L${X + 2} 13 L${X - 2} 13Z"/><circle class="cd-silver" cx="${X}" cy="14" r="1.4"/>
+    <path class="cd-whiteL" d="M${X - 1.3} 15.2h2.6l1.4 13.8h-5.4z"/>
+    <!-- ๒ ปล้องไฉน --> ${rings}
+    <!-- ๓ บัลลังก์ + องค์ระฆัง -->
+    <rect class="cd-whiteL" x="${X - 10}" y="55.6" width="20" height="4.4" rx="1"/>${bell}${gems}
+    <!-- ๔ ฐานรองระฆัง --> ${bellBase}${band}
+    <!-- ๕ ตัวอาคารสอบ --> ${tower}
+    <!-- ๖ ฐานทอง --> ${base}
+    <!-- ๗ ศาลามุม + วิหาร --> ${sala(X - 86, 1)}${sala(X - 64, .8)}${sala(X + 64, .8)}${sala(X + 86, 1)}${vihara}
+    <!-- ๘ กำแพง -->
+    <rect class="cd-white cd-wall" x="${X - 128}" y="218" width="256" height="32"/><rect class="cd-whiteD" x="${X - 128}" y="218" width="256" height="3"/>
+    ${[-110, -64, -22, 22, 64, 110].map(d => wheel(X + d)).join('')}${gate(X - 88)}${gate(X + 88)}
+    <rect class="cd-stair" x="${X - 16}" y="219" width="32" height="31"/>${[0, 1, 2, 3, 4].map(i => `<rect class="cd-whiteD" x="${X - 16}" y="${224 + i * 5.4}" width="32" height="1.2"/>`).join('')}
     <rect class="cd-ground" x="0" y="250" width="360" height="12"/>
-    <g class="cd-spark">${[[168, 26], [195, 40], [160, 58], [204, 16], [150, 90], [214, 102]].map(([x, y], i) => `<path style="--d:${(i * .7).toFixed(1)}s" d="M${x} ${y - 4}l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>`).join('')}</g>
+    <!-- ๙ ต้นไม้ -->
+    ${tree(26, 1.15)}${tree(334, 1.15)}${tree(58, .8)}${tree(302, .8)}${bush(132, .9)}${bush(228, .9)}
+    <g class="cd-spark">${[[X - 12, 30], [X + 15, 48], [X - 22, 82], [X + 22, 70], [X - 34, 124], [X + 36, 140]].map(([x, y], i) => `<path style="--d:${(i * .7).toFixed(1)}s" d="M${x} ${y - 4}l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>`).join('')}</g>
   </svg>`;
 }
 function renderLogin() {
@@ -3190,7 +3315,7 @@ function answerMCQ(it, k, btn) {
 }
 function bindMatch(it, host) {
   const M = R.match;
-  $$('[data-l]', host).forEach(b => b.onclick = () => { if (b.disabled) return; $$('[data-l]', host).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); M.sel = +b.dataset.l; SFX.tap(); speak(it.pairs[M.sel][0]); });
+  $$('[data-l]', host).forEach(b => b.onclick = () => { if (b.disabled) return; $$('[data-l]', host).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); M.sel = +b.dataset.l; SFX.tap(); });   // ไม่อ่านออกเสียง (เสียงสังเคราะห์อ่านบาลีไม่ถูก)
   $$('[data-r]', host).forEach(b => b.onclick = () => {
     if (b.disabled) return;
     if (M.sel === null) { toast('แตะคำบาลีทางซ้ายก่อน'); return; }
