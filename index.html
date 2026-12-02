@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&amp;family=Sarabun:wght@400;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="preload" as="image" href="img/hero.webp?v=202612021711">
+<link rel="preload" as="image" href="img/hero.webp?v=202612021755">
 <style>/* หอไตรนามศัพท์ รุ่น 6 — ระบบหน้าตาชุดเดียวทั้งเกม
  * สี: ฟ้า (หลัก) · ชมพู (ปุ่มเล่น) · เหลือง (ดาว รางวัล)  ตัวอักษร: Mitr หัวข้อ · Sarabun เนื้อหา
  * ทุกหน้าของนักเรียนกว้างไม่เกิน 560px อยู่กลางจอ (มือถือเต็มจอ คอมพิวเตอร์ไม่กางเกิน) */
@@ -777,6 +777,69 @@ details.last[open] summary{margin-bottom:4px}
 .lnk{border:0;background:none;padding:0;font:inherit;color:var(--sky-d);cursor:pointer;text-align:left}.lnk:hover{text-decoration:underline}
 .ibtn.sm{width:32px;height:32px;border-radius:10px}.ibtn.danger{background:var(--red-l);color:var(--red)}
 .t-acts{display:flex;gap:6px}
+/* หน้าตั้งค่า: เมนูหมวดด้านซ้าย (จอกว้าง) / แถบเลื่อนด้านบน (มือถือ) */
+.st-wrap{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}
+.st-nav{position:sticky;top:64px;display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:var(--r);padding:10px;box-shadow:var(--sh-s)}
+.st-nav button{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:14px;padding:10px 12px;text-align:left;color:var(--ink2);cursor:pointer;min-height:52px}
+.st-nav button span{display:flex;flex-direction:column;min-width:0}.st-nav b{font:500 15px var(--fh);color:var(--ink)}.st-nav small{font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-nav button:hover{background:var(--sky-l)}.st-nav button.on{background:var(--sky);color:#fff}.st-nav button.on b,.st-nav button.on small{color:#fff}
+.st-main{min-width:0}.st-h{display:flex;align-items:center;gap:8px;font-size:22px;margin:2px 0 12px}
+.st-card .st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.st-grid .field{margin:0 0 10px}.st-grid .field.full{grid-column:1/-1}
+.st-grid label{font:500 14.5px var(--fh);color:var(--ink)}
+.st-grid input,.st-grid select{width:100%;min-height:44px}
+.st-grid .hint{display:block;margin-top:4px;font-size:12.5px;color:var(--ink3);line-height:1.45}
+.st-ro>div{padding:8px 0;font-size:15px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.st-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.st-dirty{display:none;align-items:center;gap:5px;font-size:13.5px;color:var(--gold-d);margin-right:auto}
+.st-card.dirty{box-shadow:0 0 0 2px var(--gold),var(--sh-s)}.st-card.dirty .st-dirty{display:inline-flex}
+.st-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+.st-2 .st-card .st-grid{grid-template-columns:1fr 1fr}
+.st-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st-acts>div{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;background:#F6F9FC}
+.st-acts b{font:500 15px var(--fh)}.st-acts small{font-size:12.5px;color:var(--ink3);flex:1}.st-acts .btn{align-self:flex-start;margin-top:6px}
+.sign-box{border:1.5px dashed var(--line);border-radius:14px;min-height:110px;display:flex;align-items:center;justify-content:center;margin:8px 0;background:repeating-conic-gradient(#f6f6f6 0 25%,#fff 0 50%) 0 0/16px 16px}
+.sign-box .sign-prev{margin:0;background:none}
+.sign-box .sign-prev:not([src]),.sign-box .sign-prev[src=""]{display:none}.sign-box .sign-prev[src]:not([src=""])+span{display:none}
+/* ไอแพด (แนวตั้ง/แนวนอนเล็ก) */
+@media (max-width:1024px){
+  .st-wrap{grid-template-columns:210px 1fr}.st-acts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .st-wrap{grid-template-columns:1fr}
+  .st-nav{position:sticky;top:52px;z-index:4;flex-direction:row;overflow-x:auto;padding:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .st-nav button{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 12px}.st-nav small{display:none}
+  .st-2{grid-template-columns:1fr}
+}
+/* มือถือ */
+@media (max-width:600px){
+  body.wide #app{padding:0 10px calc(20px + var(--safe-b))}
+  .t-top{gap:6px;margin:8px 0}.t-top .crest,.t-top>img,.t-top>span:first-child{width:34px!important;height:34px!important}
+  .t-ttl h1{font-size:18px}.t-ttl small{font-size:11.5px}
+  #t-reload,#t-exit{padding:8px 10px;font-size:14px}#t-reload{font-size:0;gap:0}#t-reload svg{width:20px;height:20px}
+  .t-tabs{margin:0 -10px 8px;padding:4px 10px 6px;scroll-snap-type:x proximity}.t-tabs button{scroll-snap-align:start;padding:9px 12px;font-size:14px}
+  #scr-teacher .card{padding:14px;border-radius:18px}
+  .t-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tkc{padding:10px 12px}.tkc b{font-size:24px}
+  .t-tools{gap:6px}.t-tools>*{flex:1 1 140px}.t-tools .btn{justify-content:center}
+  .t-hero-h .t-tools{width:100%}
+  .ts-row{grid-template-columns:70px 1fr 40px;gap:6px}
+  .t-cols{height:140px;gap:2px}.tc span{font-size:10px}
+  .t-alert-h .btn{width:100%;justify-content:center}
+  .tt{font-size:13.5px}.tt th,.tt td{padding:7px 6px}
+  .scroll{max-height:64vh}
+  .st-card .st-grid,.st-2 .st-card .st-grid{grid-template-columns:1fr}
+  .st-acts{grid-template-columns:1fr}
+  .st-foot .btn{flex:1;justify-content:center}
+  .st-h{font-size:19px}
+  #modal .box.m-stu{max-height:96vh;border-radius:20px;padding:14px}
+  .sd-units{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* แตะง่ายบนจอสัมผัส */
+@media (pointer:coarse){
+  .tt th.sortable{padding-top:10px;padding-bottom:10px}
+  .lnk{padding:4px 0}.ibtn.sm{width:40px;height:40px}
+  .t-sel,.t-search{min-height:44px}
+}
 /* ข้อมูลรายคน */
 #modal .box.m-stu{max-width:640px;text-align:left}
 .sd-head b{display:block;font:500 20px var(--fh)}.sd-head span{color:var(--ink2);font-size:14px}
@@ -903,7 +966,7 @@ const API_URL = (() => {
   } catch (e) { }
   return API_DEFAULT;
 })();
-const VER = '202612021711';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
+const VER = '202612021755';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
 const CFG = { rpcTimeout: 30000, testTick: 1000 };
 
 /* แจ้งเมื่อสคริปต์พังระหว่างเปิด (นักเรียนแคปหน้าจอส่งครูได้) */
@@ -3911,170 +3974,144 @@ const Cert = (() => {
     ctx.fill();
     ctx.restore();
   }
-  async function draw(c, noCrest) {
-    const cf = APP.cfg,
-      me = APP.me,
-      t = TIER[c.tier] || TIER["ทอง"];
-    try {
-      await Promise.all(
-        ["600 60px Mitr", "500 40px Mitr", "400 30px Sarabun", "700 30px Sarabun"].map((f) => document.fonts && document.fonts.load(f)),
-      );
-    } catch (e) {}
-    const cv = document.createElement("canvas");
-    cv.width = W;
-    cv.height = H;
-    const ctx = cv.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#FFFDF6");
-    g.addColorStop(0.5, "#FFFFFF");
-    g.addColorStop(1, "#FFF8E6");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-    // กรอบ: ฟ้าเข้ม · ทอง · เส้นใน
-    ctx.strokeStyle = "#1F4F8F";
-    ctx.lineWidth = 30;
-    ctx.strokeRect(26, 26, W - 52, H - 52);
-    ctx.strokeStyle = t[0];
-    ctx.lineWidth = 8;
-    ctx.strokeRect(62, 62, W - 124, H - 124);
-    ctx.lineWidth = 2;
-    ctx.strokeRect(80, 80, W - 160, H - 160);
+  /** ไล่สีทองแบบโลหะ */
+  function metal(ctx, x0, y0, x1, y1, t) {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    [[0, t[2]], [0.22, t[0]], [0.45, t[1]], [0.6, t[0]], [0.82, t[2]], [1, t[0]]].forEach(([k, c]) => g.addColorStop(k, c));
+    return g;
+  }
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  /** เหรียญรางวัล: ริบบิ้น ๒ หาง · ขอบหยักรัศมี · วงในใส่ภาพผู้พิทักษ์ */
+  function medal(ctx, x, y, t, im) {
     ctx.save();
-    ctx.strokeStyle = "rgba(229,80,143,.35)";
-    ctx.setLineDash([2, 10]);
-    ctx.lineWidth = 3;
-    ctx.strokeRect(94, 94, W - 188, H - 188);
+    [-1, 1].forEach((d) => {
+      ctx.beginPath();
+      ctx.moveTo(x + d * 10, y + 40); ctx.lineTo(x + d * 112, y + 270); ctx.lineTo(x + d * 76, y + 250); ctx.lineTo(x + d * 52, y + 298); ctx.lineTo(x - d * 40, y + 80); ctx.closePath();
+      const g = ctx.createLinearGradient(x, y, x + d * 110, y + 290); g.addColorStop(0, t[0]); g.addColorStop(1, t[2]);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2; ctx.stroke();
+    });
+    ctx.beginPath();
+    for (let k = 0; k < 48; k++) { const a = (k / 48) * Math.PI * 2, r = k % 2 ? 150 : 166; ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+    ctx.closePath();
+    ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = metal(ctx, x - 160, y - 160, x + 160, y + 160, t); ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.beginPath(); ctx.arc(x, y, 132, 0, Math.PI * 2); ctx.fillStyle = "#0E2A52"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 122, 0, Math.PI * 2);
+    const rg = ctx.createRadialGradient(x, y - 30, 10, x, y, 122); rg.addColorStop(0, "#FFFDF4"); rg.addColorStop(1, t[1]);
+    ctx.fillStyle = rg; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = t[0]; ctx.stroke();
+    if (im) {
+      ctx.save(); ctx.beginPath(); ctx.arc(x, y, 116, 0, Math.PI * 2); ctx.clip();
+      const k = Math.min(190 / im.width, 190 / im.height), w = im.width * k, h = im.height * k;
+      ctx.drawImage(im, x - w / 2, y - h / 2 + 4, w, h);
+      ctx.restore();
+    }
     ctx.restore();
-    corner(ctx, 96, 96, 1, 1, t[0]);
-    corner(ctx, W - 96, 96, -1, 1, t[0]);
-    corner(ctx, 96, H - 96, 1, -1, t[0]);
-    corner(ctx, W - 96, H - 96, -1, -1, t[0]);
+  }
+  async function draw(c, noCrest) {
+    const cf = APP.cfg, me = APP.me, t = TIER[c.tier] || TIER["ทอง"], GOLD = TIER["ทอง"];
+    try {
+      await Promise.all(["600 60px Mitr", "500 40px Mitr", "400 30px Sarabun", "600 30px Sarabun"].map((f) => document.fonts && document.fonts.load(f)));
+    } catch (e) { }
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    const NAVY = "#13325E", INK = "#22303F", MUTE = "#6B7684";
+    // พื้นน้ำเงินเข้ม + แสงนวล
+    let g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#0A1C38"); g.addColorStop(0.5, "#123566"); g.addColorStop(1, "#0A1C38");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const BX = 270, PX = 486, PY = 66, PW = W - PX - 66, PH = H - PY * 2, CX = PX + PW / 2;
+    g = ctx.createRadialGradient(BX, 600, 20, BX, 600, 420); g.addColorStop(0, "rgba(246,227,161,.30)"); g.addColorStop(1, "rgba(246,227,161,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, PX, H);
+    // ลายจุดทองจาง ๆ บนแถบซ้าย
+    ctx.fillStyle = "rgba(246,227,161,.10)";
+    for (let yy = 70; yy < H - 60; yy += 34) for (let xx = 70 + ((yy / 34) % 2) * 17; xx < PX - 30; xx += 34) { ctx.beginPath(); ctx.arc(xx, yy, 2.2, 0, Math.PI * 2); ctx.fill(); }
+    // กรอบทองรอบนอก + โซ่ข้าวหลามตัด
+    ctx.strokeStyle = metal(ctx, 0, 0, W, H, GOLD); ctx.lineWidth = 4; ctx.strokeRect(30, 30, W - 60, H - 60);
+    ctx.lineWidth = 1.5; ctx.strokeRect(46, 46, W - 92, H - 92);
+    ctx.fillStyle = "rgba(242,200,100,.75)";
+    const dia = (x, y) => { ctx.beginPath(); ctx.moveTo(x, y - 4.5); ctx.lineTo(x + 4.5, y); ctx.lineTo(x, y + 4.5); ctx.lineTo(x - 4.5, y); ctx.closePath(); ctx.fill(); };
+    for (let x = 60; x < W - 50; x += 26) { dia(x, 38); dia(x, H - 38); }
+    for (let y = 60; y < H - 50; y += 26) { dia(38, y); dia(W - 38, y); }
+    // กระดาษงาช้างด้านขวา
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+    rrect(ctx, PX, PY, PW, PH, 30);
+    g = ctx.createLinearGradient(PX, PY, PX + PW, PY + PH); g.addColorStop(0, "#FFFEF9"); g.addColorStop(0.6, "#FFFBF0"); g.addColorStop(1, "#FBF1DA");
+    ctx.fillStyle = g; ctx.fill();
+    ctx.restore();
+    rrect(ctx, PX, PY, PW, PH, 30); ctx.strokeStyle = metal(ctx, PX, PY, PX + PW, PY + PH, GOLD); ctx.lineWidth = 5; ctx.stroke();
+    rrect(ctx, PX + 18, PY + 18, PW - 36, PH - 36, 20); ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(184,134,11,.55)"; ctx.stroke();
+    [[PX + 30, PY + 30, 1, 1], [PX + PW - 30, PY + 30, -1, 1], [PX + 30, PY + PH - 30, 1, -1], [PX + PW - 30, PY + PH - 30, -1, -1]].forEach(([x, y, a, b]) => corner(ctx, x, y, a * 0.78, b * 0.78, "#C9A13B"));
+    // ตราโรงเรียน (แถบซ้ายบน) + ลายน้ำบนกระดาษ
     let crest = noCrest ? null : await img(CREST_URL, true);
     if (!crest) crest = await img(svgURL(logoSVG(200)));
+    ctx.beginPath(); ctx.arc(BX, 196, 96, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = metal(ctx, BX - 96, 100, BX + 96, 292, GOLD); ctx.stroke();
     if (crest) {
-      ctx.save();
-      ctx.globalAlpha = 0.05;
-      ctx.drawImage(crest, W / 2 - 300, H / 2 - 260, 600, 600);
-      ctx.restore();
-      ctx.drawImage(crest, W / 2 - 80, 112, 160, 160);
+      ctx.drawImage(crest, BX - 78, 118, 156, 156);
+      ctx.save(); ctx.globalAlpha = 0.045; ctx.drawImage(crest, CX - 290, PY + PH / 2 - 290, 580, 580); ctx.restore();
     }
     ctx.textAlign = "center";
-    ctx.fillStyle = "#1F4F8F";
-    fit(ctx, cf.school || "", 500, 38, "Mitr", 1300);
-    ctx.fillText(cf.school || "", W / 2, 318);
-    const tg = ctx.createLinearGradient(0, 340, 0, 450);
-    tg.addColorStop(0, t[0]);
-    tg.addColorStop(1, t[2]);
-    ctx.fillStyle = tg;
-    ctx.font = "600 104px Mitr";
-    ctx.fillText("เกียรติบัตร", W / 2, 438);
-    divider(ctx, W / 2, 474, t[0]);
-    ctx.fillStyle = "#22303F";
-    ctx.font = "400 34px Sarabun";
-    ctx.fillText("ขอมอบเกียรติบัตรฉบับนี้ไว้เพื่อแสดงว่า", W / 2, 540);
-    ctx.fillStyle = "#1F4F8F";
-    fit(ctx, me.name, 600, 70, "Mitr", 1200);
-    ctx.fillText(me.name, W / 2, 630);
-    ctx.strokeStyle = t[0];
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(W / 2 - 460, 654);
-    ctx.lineTo(W / 2 + 460, 654);
-    ctx.stroke();
-    ctx.font = "400 30px Sarabun";
-    ctx.fillStyle = "#55606E";
-    ctx.fillText(thn(`เลขประจำตัว ${me.id}   ชั้น ${me.cls}`), W / 2, 696);
-    ctx.fillStyle = "#22303F";
-    const line1 =
-      c.u > 0
-        ? `ได้ผ่านการเรียนรู้และพิชิตหน่วยการเรียนรู้ที่ ${thn(c.u)} เรื่อง ${c.title}`
-        : c.exam === "FIN"
-          ? `ได้ผ่านการเรียนรู้ครบทุกหน่วยและผ่านการสอบปลายภาค`
-          : `ได้ผ่านการเรียนรู้หน่วยที่ ๑–๑๐ ครบถ้วนและผ่านการสอบกลางภาค`;
-    fit(ctx, line1, 500, 38, "Sarabun", 1400);
-    ctx.fillText(line1, W / 2, 756);
-    const line2 = thn(`รายวิชา${cf.subjName} รหัสวิชา ${cf.subj} ${cf.level || ""} ภาคเรียนที่ ${cf.term} ปีการศึกษา ${cf.year}`);
-    fit(ctx, line2, 400, 30, "Sarabun", 1400);
-    ctx.fillText(line2, W / 2, 802);
-    // แถบระดับ
-    const label = c.u > 0 ? `ระดับ${c.tier}  ·  คะแนนด่านวัดผล ${thn(c.raw)}/${thn(c.n)}` : c.title;
-    ctx.font = "500 34px Mitr";
-    const lw = ctx.measureText(label).width + 110,
-      ry = 832;
-    ctx.fillStyle = t[1];
-    ctx.strokeStyle = t[0];
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(W / 2 - lw / 2, ry);
-    ctx.lineTo(W / 2 + lw / 2, ry);
-    ctx.lineTo(W / 2 + lw / 2 - 24, ry + 33);
-    ctx.lineTo(W / 2 + lw / 2, ry + 66);
-    ctx.lineTo(W / 2 - lw / 2, ry + 66);
-    ctx.lineTo(W / 2 - lw / 2 + 24, ry + 33);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = t[2];
-    ctx.fillText(label, W / 2, ry + 46);
-    ctx.fillStyle = "#55606E";
-    ctx.font = "400 28px Sarabun";
-    ctx.fillText("ขออนุโมทนาในความเพียร ขอให้เจริญงอกงามในพระพุทธศาสนา", W / 2, 940);
-    ctx.fillStyle = "#22303F";
-    ctx.font = "400 30px Sarabun";
-    ctx.fillText("ให้ไว้ ณ วันที่ " + thDateLong(c.date || APP.today), W / 2, 984);
-    // ตราประจำชั้น (ซ้าย)
-    const sx = 330,
-      sy = 1010;
-    ctx.beginPath();
-    ctx.arc(sx, sy, 92, 0, Math.PI * 2);
-    ctx.fillStyle = "#FFF6DE";
-    ctx.fill();
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = t[0];
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(sx, sy, 78, 0, Math.PI * 2);
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // ผู้พิทักษ์ประจำชั้น: ภาพ ๓ มิติ ถ้าไม่มีใช้ตราวงกลม
+    ctx.fillStyle = "#F6E3A1"; ctx.font = "500 34px Mitr"; ctx.fillText("หอไตรนามศัพท์", BX, 346);
+    ctx.fillStyle = "rgba(246,227,161,.7)"; ctx.font = "400 22px Sarabun"; ctx.fillText(thn(`วิชาภาษาบาลี · ${cf.subj || ""}`), BX, 380);
+    // เหรียญ + ผู้พิทักษ์ประจำชั้น
     const gName = c.u > 0 ? guardImg(c.u) : "";
-    const badge = (gName && (await img(IMG("c-" + gName)))) || (await img(svgURL(c.u > 0 ? guardSeal(c.u, 120) : medalSVG("ผู้พิทักษ์", 120))));
-    if (badge) {
-      const k = Math.min(130 / badge.width, 130 / badge.height), bw = badge.width * k, bh = badge.height * k;
-      ctx.drawImage(badge, sx - bw / 2, sy - bh / 2 - 4, bw, bh);
+    const badge = (gName && (await img(IMG("c-" + gName)))) || (await img(svgURL(c.u > 0 ? guardSeal(c.u, 160) : medalSVG("ผู้พิทักษ์", 160))));
+    medal(ctx, BX, 620, t, badge);
+    ctx.fillStyle = "rgba(246,227,161,.75)"; ctx.font = "400 24px Sarabun";
+    ctx.fillText(c.u > 0 ? "ผู้พิทักษ์ประจำชั้น" : "ผู้พิทักษ์หอไตร", BX, 960);
+    ctx.fillStyle = "#FFFFFF"; fit(ctx, c.u > 0 ? c.guardPali || "" : c.exam === "FIN" ? "ปลายภาค" : "กลางภาค", 500, 42, "Mitr", 340);
+    ctx.fillText(c.u > 0 ? c.guardPali || "" : c.exam === "FIN" ? "ปลายภาค" : "กลางภาค", BX, 1010);
+    if (c.tier) {
+      const tl = `ระดับ${c.tier}`; ctx.font = "600 30px Mitr";
+      const tw = ctx.measureText(tl).width + 64;
+      rrect(ctx, BX - tw / 2, 1040, tw, 54, 27); ctx.fillStyle = metal(ctx, BX - tw / 2, 1040, BX + tw / 2, 1094, t); ctx.fill();
+      ctx.fillStyle = "#0E2A52"; ctx.fillText(tl, BX, 1078);
     }
-    if (c.u > 0) {
-      ctx.font = "700 24px Sarabun";
-      ctx.fillStyle = "#1F4FA0";
-      ctx.fillText(c.guardPali || "", sx, sy + 128);
+    ctx.fillStyle = "rgba(246,227,161,.55)"; fit(ctx, "เลขที่ " + c.no, 400, 19, "Sarabun", 360); ctx.fillText("เลขที่ " + c.no, BX, H - 82);
+    // ---------- ข้อความบนกระดาษ (สั้น กระชับ ครบ) ----------
+    ctx.fillStyle = "#9A7420"; fit(ctx, cf.school || "", 500, 32, "Mitr", PW - 200); ctx.fillText(cf.school || "", CX, 176);
+    ctx.save();
+    ctx.shadowColor = "rgba(110,78,5,.25)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = metal(ctx, CX - 320, 200, CX + 320, 320, GOLD); ctx.font = "600 128px Mitr"; ctx.fillText("เกียรติบัตร", CX, 306);
+    ctx.restore();
+    divider(ctx, CX, 344, "#B8860B");
+    ctx.fillStyle = MUTE; ctx.font = "400 32px Sarabun"; ctx.fillText("ขอมอบให้ไว้เพื่อแสดงว่า", CX, 410);
+    ctx.fillStyle = NAVY; fit(ctx, me.name, 600, 86, "Mitr", PW - 220); ctx.fillText(me.name, CX, 512);
+    g = ctx.createLinearGradient(CX - 430, 0, CX + 430, 0); g.addColorStop(0, "rgba(184,134,11,0)"); g.addColorStop(0.5, "#B8860B"); g.addColorStop(1, "rgba(184,134,11,0)");
+    ctx.fillStyle = g; ctx.fillRect(CX - 430, 544, 860, 3); ctx.fillStyle = "#B8860B"; dia(CX, 545.5);
+    ctx.fillStyle = MUTE; ctx.font = "400 28px Sarabun"; ctx.fillText(thn(`เลขประจำตัว ${me.id}  ·  ชั้น ${me.cls}`), CX, 596);
+    const head = c.u > 0 ? `พิชิตชั้นที่ ${thn(c.u)} แห่งหอไตรนามศัพท์` : c.exam === "FIN" ? "ผ่านการเรียนรู้ครบทุกหน่วยและสอบปลายภาค" : "ผ่านการเรียนรู้หน่วยที่ ๑–๑๐ และสอบกลางภาค";
+    ctx.fillStyle = NAVY; fit(ctx, head, 500, 46, "Mitr", PW - 200); ctx.fillText(head, CX, 680);
+    if (c.u > 0 && c.title) { ctx.fillStyle = INK; fit(ctx, `เรื่อง ${c.title}`, 600, 34, "Sarabun", PW - 220); ctx.fillText(`เรื่อง ${c.title}`, CX, 732); }
+    // ชิปคะแนน
+    if (c.n) {
+      const ch = `คะแนน ${thn(c.raw)} / ${thn(c.n)}`; ctx.font = "500 30px Mitr";
+      const cw = ctx.measureText(ch).width + 70, cy = 768;
+      rrect(ctx, CX - cw / 2, cy, cw, 56, 28); ctx.fillStyle = t[1]; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = t[0]; ctx.stroke();
+      ctx.fillStyle = t[2]; ctx.fillText(ch, CX, cy + 39);
     }
-    // ลายเซ็น (ขวา)
-    const gx = W - 420,
-      sig = await img(await signature());
+    ctx.fillStyle = MUTE; const sub = thn(`รายวิชา${cf.subjName || "ภาษาบาลี"} (${cf.subj || ""})  ·  ภาคเรียนที่ ${cf.term}/${cf.year}`);
+    fit(ctx, sub, 400, 26, "Sarabun", PW - 220); ctx.fillText(sub, CX, 872);
+    ctx.fillStyle = "#9A7420"; ctx.font = "italic 400 28px Sarabun"; ctx.fillText("ขออนุโมทนาในความเพียร ขอให้เจริญงอกงามในพระธรรม", CX, 930);
+    // วันที่ (ซ้าย) · ลายเซ็น (ขวา)
+    const lx = CX - 300, rx = CX + 300, ly = 1066;
+    ctx.strokeStyle = "#8D96A0"; ctx.lineWidth = 1.5;
+    [lx, rx].forEach((x) => { ctx.beginPath(); ctx.moveTo(x - 170, ly); ctx.lineTo(x + 170, ly); ctx.stroke(); });
+    ctx.fillStyle = NAVY; ctx.font = "500 32px Mitr"; ctx.fillText(thDateLong(c.date || APP.today).replace("พ.ศ. ", ""), lx, ly - 18);
+    ctx.fillStyle = MUTE; ctx.font = "400 26px Sarabun"; ctx.fillText("ให้ไว้ ณ วันที่", lx, ly + 36);
+    const sig = await img(await signature());
     if (sig) {
-      let h = 90,
-        w = (sig.width * h) / sig.height;
-      if (w > 360) {
-        w = 360;
-        h = (sig.height * w) / sig.width;
-      }
-      ctx.drawImage(sig, gx - w / 2, 1054 - h, w, h);
+      let h = 96, w = (sig.width * h) / sig.height;
+      if (w > 360) { w = 360; h = (sig.height * w) / sig.width; }
+      ctx.drawImage(sig, rx - w / 2, ly - 6 - h, w, h);
     }
-    ctx.strokeStyle = "#55606E";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(gx - 200, 1060);
-    ctx.lineTo(gx + 200, 1060);
-    ctx.stroke();
-    ctx.fillStyle = "#1F4F8F";
-    ctx.font = "500 30px Mitr";
-    ctx.fillText(`(${cf.signer || ""})`, gx, 1098);
-    ctx.fillStyle = "#55606E";
-    ctx.font = "400 27px Sarabun";
-    ctx.fillText(cf.signerRole || "ครูผู้สอน", gx, 1130);
-    ctx.font = "400 22px Sarabun";
-    ctx.fillStyle = "#8A8F96";
-    ctx.fillText("เลขที่ " + c.no, W / 2, H - 112);
+    ctx.fillStyle = NAVY; fit(ctx, `(${cf.signer || ""})`, 500, 30, "Mitr", 420); ctx.fillText(`(${cf.signer || ""})`, rx, ly + 38);
+    ctx.fillStyle = MUTE; ctx.font = "400 24px Sarabun"; ctx.fillText(cf.signerRole || "ครูผู้สอน", rx, ly + 70);
     try {
       return cv.toDataURL("image/png");
     } catch (e) {
@@ -4117,7 +4154,7 @@ const Cert = (() => {
    โหลดเร็ว: เปิดแล้วแสดงข้อมูลชุดล่าสุดที่เก็บในเครื่องทันที แล้วอัปเดตเบื้องหลัง
    กิจกรรมรายวัน / วิเคราะห์ข้อสอบ / ข้อมูลรายคน โหลดแยกเมื่อใช้ */
 const Teacher = (() => {
-  const S = { code: "", d: null, tab: "ov", cls: "", day: "", q: "", sort: {}, logs: null, items: null, iu: "", busy: false, pre: "", wait: {} };
+  const S = { code: "", d: null, tab: "ov", cls: "", day: "", q: "", sort: {}, logs: null, items: null, iu: "", busy: false, pre: "", wait: {}, sec: "gen" };
   const TABS = [
     ["ov", "ภาพรวม", "chart"],
     ["pg", "ความก้าวหน้า", "list"],
@@ -4486,21 +4523,90 @@ const Teacher = (() => {
       <h4>${ui("cal", 16)} กิจกรรมล่าสุด (๑๔ วัน)</h4>${r.logs.length ? `<ul class="sd-list">${r.logs.slice(0, 20).map((l) => `<li><small class="muted">${thDate(l[0], { noy: true })} ${esc(String(l[1]).slice(0, 5))}</small> ${esc(l[5])}${l[6] ? " (" + esc(l[6]) + ")" : ""}</li>`).join("")}</ul>` : '<p class="small muted">ไม่มีกิจกรรมใน ๑๔ วันล่าสุด</p>'}`;
   }
 
-  /* ---------- ตั้งค่า ---------- */
+  /* ---------- ตั้งค่า: แบ่งหมวด เลือกทีละหมวด บันทึกทีละการ์ด (เฉพาะช่องที่แก้) ---------- */
+  const SEC = [
+    ["gen", "ข้อมูลทั่วไป", "book", "โรงเรียน ปีการศึกษา ลิงก์"],
+    ["cal", "ปฏิทินและการสอบ", "cal", "วันเปิดชั้น กลางภาค ปลายภาค"],
+    ["rule", "เกณฑ์การเล่น", "star", "จำนวนข้อ ผิดได้ ส่งช้า เสียง"],
+    ["sw", "เปิด/ปิดด่าน", "key", "สั่งเปิดหรือปิดรายชั้น"],
+    ["cert", "เกียรติบัตร", "medal", "ผู้ลงนาม ลายเซ็น ตัวอย่าง"],
+    ["sys", "เนื้อหาและระบบ", "gear", "ทดลองเล่น นำเข้า รหัสครู"],
+  ];
+  /** ช่องตั้งค่า ๑ ช่อง: o = {type, min, max, step, opts, hint, ph, full, label} */
+  function F(k, v, o) {
+    o = o || {};
+    v = v == null ? "" : String(v);
+    const id = "cf-" + hc(k), lim = (o.min != null ? ` min="${o.min}"` : "") + (o.max != null ? ` max="${o.max}"` : "") + (o.step ? ` step="${o.step}"` : "");
+    const ctl = o.opts
+      ? `<select id="${id}" data-cfg="${esc(k)}" data-v="${esc(v)}">${o.opts.map((x) => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`
+      : `<input id="${id}" data-cfg="${esc(k)}" data-v="${esc(v)}" value="${esc(v)}" type="${o.type || "text"}"${lim}${o.ph ? ` placeholder="${esc(o.ph)}"` : ""}${o.type === "number" ? ' inputmode="decimal"' : ""}>`;
+    return `<div class="field${o.full ? " full" : ""}"><label for="${id}">${esc(o.label || k)}</label>${ctl}${o.hint ? `<small class="hint">${o.hint}</small>` : ""}</div>`;
+  }
+  const saveFoot = `<div class="st-foot"><span class="st-dirty">${ui("warn", 15)} มีการแก้ไขที่ยังไม่บันทึก</span><button class="btn" data-save disabled>${ui("check", 16)} บันทึก</button></div>`;
+  const stCard = (icon, title, desc, body, save) => `<div class="card st-card"><h3>${ui(icon, 18)} ${title}</h3>${desc ? `<p class="small muted">${desc}</p>` : ""}<div class="st-grid">${body}</div>${save ? saveFoot : ""}</div>`;
+  const examSt = { open: "เปิดสอบอยู่", locked: "ยังไม่ถึงวัน", closed: "ปิดแล้ว", none: "ยังไม่ตั้งวัน" };
   function st(d) {
-    const f = (k, v, h, type) =>
-      `<div class="field"><label>${esc(k)}${h ? " — " + esc(h) : ""}</label><input data-cfg="${esc(k)}" value="${esc(v)}" ${type ? 'type="' + type + '"' : ""}></div>`;
-    return (
-      `<div class="card"><h2>${ui("gear", 20)} ตั้งค่าที่ใช้บ่อย</h2>
-      <div class="t-form">${f("รหัสห้องสอบกลางภาค", d.room, "ประกาศหน้าห้องวันสอบ")}${f("วันเปิดสอบกลางภาค", d.mid.open, "ปปปป-ดด-วว")}${f("วันปิดสอบกลางภาค", d.mid.close, "ปปปป-ดด-วว")}
-      ${f("วันเปิดหน่วยที่ 1", d.units[0] && d.units[0].open, "หน่วยถัดไปเปิดทุก ๗ วัน")}${f("ตัวคูณคะแนนส่งช้า", d.cfg.lateMult)}${f("ผู้ลงนาม", d.cfg.signer)}${f("ตำแหน่งผู้ลงนาม", d.cfg.signerRole)}${f("ชื่อโรงเรียน", d.cfg.school)}
-      ${f("ปีการศึกษา", d.cfg.year, "ขึ้นปีใหม่: ระบบสร้างแท็บผลปีใหม่ให้เอง")}${f("ภาคเรียน", d.cfg.term)}</div>
-      <button class="btn" id="s-save">บันทึกการตั้งค่า</button><p class="small muted">ค่าอื่น ๆ (จำนวนข้อ เวลา เกณฑ์ผ่าน) แก้ได้ในแท็บ “ตั้งค่า” ของชีต · เนื้อหา ข้อสอบ ตารางแจก แก้ในแท็บของชีตได้ทันที (ไม่ต้องแก้โค้ด)</p></div>
-      <div class="t-2col"><div class="card"><h3>${ui("play", 18)} ทดลองเล่นแบบนักเรียน</h3><p class="small muted">เปิดทุกชั้น ไม่บันทึกลงชีต ใช้ตรวจเนื้อหาก่อนเปิดให้นักเรียน</p><button class="btn blue" id="s-pv">${ui("play", 16)} ทดลองเล่น</button></div>
-      <div class="card"><h3>${ui("medal", 18)} ค้นเลขที่ใบเกียรติบัตร</h3><div class="field"><input id="s-cno" placeholder="เช่น บ21202-2569-ห03-65001"></div><div id="s-cres" class="small"></div></div></div>
-      <div class="card"><h3>${ui("gear", 18)} ระบบ</h3><div class="row wrapf"><button class="btn sm ghost" id="s-setup">ติดตั้ง/ซ่อมแท็บ</button><button class="btn sm ghost" id="s-ref">ล้างแคชเนื้อหา</button><button class="btn sm ghost" id="s-code">เปลี่ยนรหัสครู</button></div><div id="s-rep" class="small muted"></div></div>` +
-      v5TeacherSettings(d)
-    );
+    if (!SEC.some((x) => x[0] === S.sec)) S.sec = "gen";
+    const c = d.cfg;
+    const nav = `<nav class="st-nav" aria-label="หมวดการตั้งค่า">${SEC.map(([k, n, i, h]) => `<button data-sec="${k}" class="${k === S.sec ? "on" : ""}">${ui(i, 18)}<span><b>${n}</b><small>${h}</small></span></button>`).join("")}</nav>`;
+    let body = "";
+    if (S.sec === "gen")
+      body = stCard("book", "โรงเรียนและรายวิชา", "แสดงบนหน้าเกมและเกียรติบัตร",
+        F("ชื่อโรงเรียน", c.school, { full: 1 }) +
+        F("ปีการศึกษา", c.year, { type: "number", min: 2560, max: 2700, hint: "ขึ้นปีใหม่: ระบบสร้างแท็บผลของปีใหม่ให้เอง ผลปีเก่ายังอยู่" }) +
+        F("ภาคเรียน", c.term, { opts: ["1", "2"] }) +
+        `<div class="field full st-ro"><label>รายวิชา</label><div>${esc(c.subjName || "")} <span class="t-tag">${esc(c.subj || "")}</span> <span class="t-tag">${esc(c.level || "")}</span></div><small class="hint">แก้ชื่อหรือรหัสวิชาได้ในแท็บ “ตั้งค่า” ของชีต</small></div>`, 1) +
+        stCard("eye", "ลิงก์", "",
+          F("ลิงก์หน้าเกม (GitHub Pages)", d.gameUrl, { full: 1, type: "url", ph: "https://…github.io/…", hint: "ลิงก์เดิมในหนังสือ (QR) จะพามาที่หน้านี้ และใช้ในข้อความทวงงาน" }) +
+          F("ลิงก์ตราโรงเรียน", c.crest, { full: 1, type: "url", hint: "รูปตราบนหน้าเกมและเกียรติบัตร (ว่าง = ใช้ตราเดิม)" }), 1);
+    else if (S.sec === "cal") {
+      const nx = d.units.slice(0, 6).map((u) => `<span class="t-tag">ชั้น ${thn(u.u)} · ${thDate(u.open, { noy: true })}</span>`).join("");
+      body = stCard("cal", "เปิดชั้นเรียน", "ชั้นถัดไปเปิดเองทุก ๗ วัน นับจากวันเปิดหน่วยที่ ๑",
+        F("วันเปิดหน่วยที่ 1", d.units[0] && d.units[0].open, { type: "date" }) + `<div class="field full st-ro"><label>ตัวอย่างวันเปิด</label><div>${nx}${d.units.length > 6 ? " …" : ""}</div><small class="hint">ต้องการเลื่อนบางชั้น แก้ได้ในแท็บ “หน่วย” ของชีต หรือสั่งเปิดเองในหมวด “เปิด/ปิดด่าน”</small></div>`, 1) +
+        `<div class="st-2">` +
+        stCard("star", `สอบกลางภาค <span class="t-st st-${d.mid.status}">${examSt[d.mid.status] || ""}</span>`, `${thn(c.midN || "")} ข้อ · ${thn(c.midMin || "")} นาที · ${thn(c.midPts || "")} คะแนน`,
+          F("วันเปิดสอบกลางภาค", d.mid.open, { type: "date" }) + F("วันปิดสอบกลางภาค", d.mid.close, { type: "date" }) + F("รหัสห้องสอบกลางภาค", d.room, { full: 1, hint: "ประกาศหน้าห้องวันสอบ (ว่าง = ไม่ต้องกรอก)" }), 1) +
+        stCard("trophy", `สอบปลายภาค <span class="t-st st-${d.fin && d.fin.status}">${examSt[d.fin && d.fin.status] || ""}</span>`, `${thn(c.finN || "")} ข้อ · ${thn(c.finMin || "")} นาที · ${thn(c.finPts || "")} คะแนน`,
+          F("วันเปิดสอบปลายภาค", d.fin && d.fin.open, { type: "date" }) + F("วันปิดสอบปลายภาค", d.fin && d.fin.close, { type: "date" }) + F("รหัสห้องสอบปลายภาค", d.roomFin, { full: 1, hint: "ว่าง = ไม่ต้องกรอก" }), 1) +
+        `</div>`;
+    } else if (S.sec === "rule")
+      body = stCard("star", "ด่านฝึก", "มีผลกับนักเรียนทุกคนทันทีที่บันทึก",
+        F("จำนวนข้อต่อด่านย่อย", c.stepN, { type: "number", min: 5, max: 30, hint: "แนะนำ ๑๐–๑๕ ข้อ" }) +
+        F("ผิดได้ไม่เกิน (ข้อ)", c.maxWrong == null ? 1 : c.maxWrong, { type: "number", min: 0, max: 5, hint: "ต่อด่านย่อย ผิดเกินต้องเริ่มด่านนั้นใหม่" }) +
+        F("เกณฑ์ผ่านด่านฝึก (%)", c.passPct, { type: "number", min: 50, max: 100, hint: "ร้อยละที่ต้องตอบถูกจึงผ่าน" }) +
+        F("เวลาอ่านหอความจำ (วินาที)", c.memSec || 4, { type: "number", min: 2, max: 10, hint: "แนะนำ ๓–๕ วินาที" }), 1) +
+        stCard("clock", "คะแนนและเสียง", "",
+          F("ตัวคูณคะแนนส่งช้า", c.lateMult, { type: "number", min: 0, max: 1, step: "0.05", hint: "เช่น ๐.๕ = ส่งช้าได้ครึ่งหนึ่งของคะแนน" }) +
+          F("เสียงอ่าน", c.voice || "ปกติ", { opts: ["ปกติ", "ช้า", "ปิด"], hint: "เสียงอ่านคำบาลีในเกม" }) +
+          `<div class="field full st-ro"><label>ค่าคงที่ (แก้ในชีต)</label><div><span class="t-tag">หน่วยละ ${thn(c.unitPts)} คะแนน</span><span class="t-tag">ด่านวัดผล ${thn(c.testN)} ข้อ</span><span class="t-tag">สอบได้ ${thn(c.attempts)} ครั้ง</span></div></div>`, 1);
+    else if (S.sec === "sw") body = swCard(d.units);
+    else if (S.sec === "cert")
+      body = stCard("user", "ผู้ลงนาม", "พิมพ์ใต้ลายเซ็นบนเกียรติบัตรทุกใบ",
+        F("ผู้ลงนาม", c.signer, { hint: "ไม่ต้องใส่วงเล็บ ระบบใส่ให้" }) + F("ตำแหน่งผู้ลงนาม", c.signerRole, { ph: "ครูประจำวิชา" }), 1) +
+        `<div class="st-2">${v5SignCard()}<div class="card st-card"><h3>${ui("medal", 18)} ตัวอย่างและตรวจสอบ</h3><p class="small muted">ดูหน้าตาเกียรติบัตรด้วยข้อมูลจริงที่ตั้งไว้ หรือค้นว่าเลขที่ใบนี้ออกให้ใคร (ปีนี้ออกแล้ว ${thn(d.certs.length)} ใบ)</p>
+        <button class="btn navy" id="sg-test">${ui("eye", 16)} ดูตัวอย่างเกียรติบัตร</button>
+        <div class="field" style="margin-top:12px"><label for="s-cno">ค้นเลขที่ใบเกียรติบัตร</label><input id="s-cno" placeholder="เช่น บ21202-2569-ห03-65001"></div><div id="s-cres" class="small"></div></div></div>`;
+    else
+      body = `<div class="st-2"><div class="card st-card"><h3>${ui("play", 18)} ทดลองเล่นแบบนักเรียน</h3><p class="small muted">เปิดทุกชั้น ไม่บันทึกลงชีต ใช้ตรวจเนื้อหาก่อนเปิดให้นักเรียน</p><button class="btn blue" id="s-pv">${ui("play", 16)} ทดลองเล่น</button></div>${v5ImportCard(d)}</div>
+        <div class="card st-card"><h3>${ui("gear", 18)} ดูแลระบบ</h3><div class="st-acts">
+          <div><b>ติดตั้ง/ซ่อมแท็บ</b><small>สร้างแท็บหรือหัวคอลัมน์ที่หายไปในชีต ไม่ลบข้อมูลเดิม</small><button class="btn sm ghost" id="s-setup">ตรวจและซ่อม</button></div>
+          <div><b>ล้างแคชเนื้อหา</b><small>ใช้หลังแก้ชีตแล้วนักเรียนยังเห็นเนื้อหาเก่า</small><button class="btn sm ghost" id="s-ref">ล้างแคช</button></div>
+          <div><b>เปลี่ยนรหัสครู</b><small>ใช้เข้าแผงครูและทดลองเล่น อย่างน้อย ๔ ตัว</small><button class="btn sm ghost" id="s-code">เปลี่ยนรหัส</button></div>
+        </div><div id="s-rep" class="small muted"></div></div>
+        <p class="small muted center">เนื้อหา คำศัพท์ ข้อสอบ ตารางแจก แก้ในแท็บของชีตได้ทันที ไม่ต้องแก้โค้ด</p>`;
+    const cur = SEC.find((x) => x[0] === S.sec);
+    return `<div class="st-wrap">${nav}<div class="st-main"><h2 class="st-h">${ui(cur[2], 22)} ${cur[1]}</h2>${body}</div></div>`;
+  }
+  /** ตรวจค่าก่อนบันทึก: ช่องตัวเลขอยู่ในช่วง · วันที่ถูกรูปแบบ · วันปิดไม่ก่อนวันเปิด */
+  function checkCard(card) {
+    for (const el of $$("[data-cfg]", card)) {
+      const v = el.value.trim();
+      if (el.type === "number" && v !== "" && (isNaN(+v) || (el.min !== "" && +v < +el.min) || (el.max !== "" && +v > +el.max))) return `${el.dataset.cfg}: ใส่ ${thn(el.min)}–${thn(el.max)}`;
+      if (el.type === "date" && v !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return `${el.dataset.cfg}: วันที่ไม่ถูกต้อง`;
+    }
+    const o = $$('[type="date"]', card).find((e) => /วันเปิดสอบ/.test(e.dataset.cfg)), c = $$('[type="date"]', card).find((e) => /วันปิดสอบ/.test(e.dataset.cfg));
+    if (o && c && o.value && c.value && c.value < o.value) return "วันปิดสอบต้องไม่ก่อนวันเปิดสอบ";
+    return "";
   }
 
   const BIND = {
@@ -4561,26 +4667,48 @@ const Teacher = (() => {
       };
     },
     st() {
-      v5BindTeacher(S.code, () => load(true));
-      $("#s-save").onclick = async () => {
-        let n = 0;
-        for (const el of $$("[data-cfg]")) if (await act("cfg", { key: el.dataset.cfg, value: el.value.trim() }, " ")) n++;
-        toast("บันทึก " + n + " รายการ");
-        load(true).then(render);
-      };
-      $("#s-pv").onclick = async () => {
+      $$("[data-sec]").forEach((b) => (b.onclick = () => {
+        if ($$("#t-body .st-card.dirty").length && !confirm("มีการแก้ไขที่ยังไม่บันทึก ต้องการออกจากหมวดนี้หรือไม่?")) return;
+        S.sec = b.dataset.sec; render();
+      }));
+      v5BindTeacher(S.code, () => load(true).then(render));
+      $$("#t-body .st-card").forEach((card) => {
+        const btn = $("[data-save]", card);
+        if (!btn) return;
+        const dirty = () => { const on = $$("[data-cfg]", card).some((el) => el.value.trim() !== el.dataset.v); card.classList.toggle("dirty", on); btn.disabled = !on; };
+        card.addEventListener("input", dirty);
+        card.addEventListener("change", dirty);
+        btn.onclick = async () => {
+          const bad = checkCard(card);
+          if (bad) return toast(bad, 3000);
+          const ch = $$("[data-cfg]", card).filter((el) => el.value.trim() !== el.dataset.v);
+          btn.disabled = true; btn.classList.add("busy");
+          let n = 0;
+          for (const el of ch) if (await act("cfg", { key: el.dataset.cfg, value: el.value.trim() }, " ")) { el.dataset.v = el.value.trim(); n++; }
+          btn.classList.remove("busy");
+          toast(n === ch.length ? `บันทึกแล้ว ${thn(n)} รายการ` : `บันทึกได้ ${thn(n)} จาก ${thn(ch.length)} รายการ`);
+          dirty();
+          if (n) load(true).then(render);
+        };
+      });
+      const pv = $("#s-pv");
+      if (pv) pv.onclick = async () => {
         const r = await rpcRetry("login", ["#" + S.code], 2);
         if (r && r.ok) { $("#topbar").classList.remove("hidden"); await enterAs("#" + S.code, r); }
       };
-      $("#s-cno").oninput = () => {
-        const q = $("#s-cno").value.trim(), hit = q.length > 5 ? S.d.certs.filter((c) => c[0].includes(q)) : [];
+      const cno = $("#s-cno");
+      if (cno) cno.oninput = () => {
+        const q = cno.value.trim(), hit = q.length > 5 ? S.d.certs.filter((c) => c[0].includes(q)) : [];
         $("#s-cres").innerHTML = hit.map((c) => `<div class="okbox">${esc(c[0])} · ${esc(c[2])} (${esc(c[3])}) · หน่วย ${esc(c[4])} · ระดับ${esc(c[5])} ${esc(c[6])} · ออกเมื่อ ${esc(c[7])}</div>`).join("") || (q.length > 5 ? '<div class="warn">ไม่พบเลขที่นี้</div>' : "");
       };
-      $("#s-setup").onclick = async () => { const r = await act("setup", {}, "ตรวจแท็บเรียบร้อย"); if (r) $("#s-rep").textContent = (r.report || []).join(" · ") || "ครบทุกแท็บแล้ว"; };
-      $("#s-ref").onclick = () => act("refresh", {}, "ล้างแคชแล้ว ข้อมูลจากชีตจะแสดงทันที");
-      $("#s-code").onclick = async () => {
+      const su = $("#s-setup");
+      if (su) su.onclick = async () => { const r = await act("setup", {}, "ตรวจแท็บเรียบร้อย"); if (r) $("#s-rep").textContent = (r.report || []).join(" · ") || "ครบทุกแท็บแล้ว"; };
+      const rf = $("#s-ref");
+      if (rf) rf.onclick = () => act("refresh", {}, "ล้างแคชแล้ว ข้อมูลจากชีตจะแสดงทันที");
+      const sc = $("#s-code");
+      if (sc) sc.onclick = async () => {
         let v = "";
-        const ok = await modal({ title: "เปลี่ยนรหัสครู", html: '<div class="field"><label>รหัสใหม่ (อย่างน้อย ๔ ตัว)</label><input id="nc"></div>', buttons: [{ t: "ยกเลิก", v: false, cls: "ghost" }, { t: "บันทึก", v: () => { v = $("#nc").value.trim(); return true; } }] });
+        const ok = await modal({ title: "เปลี่ยนรหัสครู", pic: "none", html: '<div class="field"><label>รหัสใหม่ (อย่างน้อย ๔ ตัว)</label><input id="nc" autocomplete="new-password"></div><p class="small muted">จดรหัสใหม่ไว้ก่อนบันทึก ครั้งหน้าต้องใช้รหัสนี้เข้าแผงครู</p>', buttons: [{ t: "ยกเลิก", v: false, cls: "ghost" }, { t: "บันทึก", v: () => { v = $("#nc").value.trim(); return true; } }] });
         if (ok && v && (await act("code", { newCode: v }, "เปลี่ยนรหัสครูแล้ว"))) { store(ckey(), null); S.code = v; }
       };
     },
@@ -4588,22 +4716,19 @@ const Teacher = (() => {
   return { enter, load };
 })();
 
-/* ---------- แผงครู: ลายเซ็น สอบปลายภาค ลิงก์หน้าเกม ---------- */
-function v5TeacherSettings(d) {
-  const f = (k, v, h) =>
-    `<div class="field"><label>${esc(k)}${h ? " — " + esc(h) : ""}</label><input data-cfg="${esc(k)}" value="${esc(v || "")}"></div>`;
+/* ---------- แผงครู: การ์ดนำเข้าเนื้อหา · ลายเซ็น (ใช้ในหน้าตั้งค่า) ---------- */
+function v5ImportCard(d) {
   const has20 = d.units.some((x) => x.u >= 11);
-  return `${swCard(d.units)}<div class="card"><h3>${ui("book", 18)} เนื้อหาหน่วย ๑๑–๒๐ และข้อสอบปลายภาค</h3>
-    <p class="small muted">${has20 ? "ในชีตมีหน่วย ๑๑ ขึ้นไปแล้ว กดซ้ำได้ ระบบเพิ่มเฉพาะส่วนที่ยังไม่มี" : "นำเนื้อหา คำศัพท์ ตารางแจก ข้อฝึก ๒๐ ข้อ/หน่วย แบบทดสอบท้ายหน่วย จับผิด AI ประโยคแปล และข้อสอบปลายภาค ๕๐ ข้อ จากหนังสือเล่ม ๒ เข้าชีตครั้งเดียว"}</p>
-    <button class="btn sm ${has20 ? "ghost" : ""}" id="sd-imp">นำเข้าเนื้อหาหน่วย ๑๑–๒๐</button><div id="sd-msg" class="small muted"></div></div>
-    <div class="card"><h3>${ui("key", 18)} ลายเซ็นผู้สอนบนใบเกียรติบัตร</h3>
-    <p class="small muted">ถ่ายรูปลายเซ็นด้วยปากกาสีน้ำเงินหรือดำบนกระดาษขาว ระบบจะทำพื้นขาวให้โปร่งใสและย่อขนาดให้เอง</p>
-    <img id="sg-prev" class="sign-prev" alt="ตัวอย่างลายเซ็น"><div class="row wrapf"><label class="btn sm ghost" style="cursor:pointer">เลือกรูปลายเซ็น<input id="sg-file" type="file" accept="image/*" hidden></label>
-    <button class="btn sm" id="sg-save" disabled>บันทึกลายเซ็น</button><button class="btn sm ghost" id="sg-del">ลบลายเซ็น</button><button class="btn sm navy" id="sg-test">ดูตัวอย่างใบเกียรติบัตร</button></div><div id="sg-msg" class="small muted"></div></div>
-    <div class="card"><h3>${ui("cal", 18)} สอบปลายภาค · ลิงก์ · เกณฑ์ผ่าน</h3>
-    ${f("วันเปิดสอบปลายภาค", d.fin && d.fin.open, "ปปปป-ดด-วว")}${f("วันปิดสอบปลายภาค", d.fin && d.fin.close, "ปปปป-ดด-วว")}${f("รหัสห้องสอบปลายภาค", d.roomFin, "ว่าง = ไม่ต้องกรอก")}
-    ${f("ผิดได้ไม่เกิน (ข้อ)", d.cfg.maxWrong === undefined ? 1 : d.cfg.maxWrong, "ต่อด่านย่อย ผิดเกินต้องเริ่มใหม่")}${f("จำนวนข้อต่อด่านย่อย", d.cfg.stepN, "แนะนำ ๑๕ ให้ด่านใหญ่ละราว ๑ ชั่วโมง")}${f("เวลาอ่านหอความจำ (วินาที)", d.cfg.memSec || 4, "๓–๕")}${f("ลิงก์หน้าเกม (GitHub Pages)", d.gameUrl, "ลิงก์เดิมในหนังสือจะพามาที่นี่")}${f("ลิงก์ตราโรงเรียน", d.cfg.crest)}
-    <p class="small muted">กดปุ่ม “บันทึกการตั้งค่า” ด้านบนเพื่อบันทึกช่องเหล่านี้พร้อมกัน</p></div>`;
+  return `<div class="card"><h3>${ui("book", 18)} นำเข้าเนื้อหาหน่วย ๑๑–๒๐</h3>
+    <p class="small muted">${has20 ? "ในชีตมีหน่วย ๑๑ ขึ้นไปแล้ว กดซ้ำได้ ระบบเพิ่มเฉพาะส่วนที่ยังไม่มี ไม่ซ้ำของเดิม" : "นำเนื้อหา คำศัพท์ ตารางแจก ข้อฝึก แบบทดสอบท้ายหน่วย จับผิด AI ประโยคแปล และข้อสอบปลายภาค ๕๐ ข้อ จากหนังสือเล่ม ๒ เข้าชีตครั้งเดียว"}</p>
+    <button class="btn sm ${has20 ? "ghost" : ""}" id="sd-imp">นำเข้าเนื้อหาหน่วย ๑๑–๒๐</button><div id="sd-msg" class="small muted"></div></div>`;
+}
+function v5SignCard() {
+  return `<div class="card"><h3>${ui("edit", 18)} ลายเซ็นผู้สอน</h3>
+    <p class="small muted">ถ่ายรูปลายเซ็นด้วยปากกาสีน้ำเงินหรือดำบนกระดาษขาว ระบบทำพื้นหลังโปร่งใสและย่อขนาดให้เอง</p>
+    <div class="sign-box"><img id="sg-prev" class="sign-prev" alt="ตัวอย่างลายเซ็น"><span class="small muted">ยังไม่มีรูปลายเซ็น</span></div>
+    <div class="row wrapf"><label class="btn sm ghost" style="cursor:pointer">${ui("download", 16)} เลือกรูปลายเซ็น<input id="sg-file" type="file" accept="image/*" hidden></label>
+    <button class="btn sm" id="sg-save" disabled>บันทึกลายเซ็น</button><button class="btn sm ghost" id="sg-del">ลบลายเซ็น</button></div><div id="sg-msg" class="small muted"></div></div>`;
 }
 /* ---------- แผงครู: สวิตช์เปิด/ปิดรายด่าน (ด่าน ๑ · ด่าน ๒ · ด่านวัดผล ของแต่ละชั้น) ---------- */
 const SW_KEYS = [
@@ -4649,7 +4774,8 @@ function bindSwitches(code) {
 }
 function v5BindTeacher(code, reload) {
   bindSwitches(code);
-  $("#sd-imp").onclick = async () => {
+  const sdb = $("#sd-imp");
+  if (sdb) sdb.onclick = async () => {
     const m = $("#sd-msg"),
       b = $("#sd-imp");
     b.disabled = true;
@@ -4675,6 +4801,7 @@ function v5BindTeacher(code, reload) {
   };
   const prev = $("#sg-prev"),
     msg = $("#sg-msg");
+  if (!prev) return;
   let data = "";
   SIGN_DATA = null;
   rpcRetry("getSignature", [], 2)
